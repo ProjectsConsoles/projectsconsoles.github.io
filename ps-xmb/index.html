@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS XMB · Tu Steam Deck con estilo PlayStation</title>
+<meta name="description" content="Plugin de Decky que le da a la pantalla de Inicio de la Steam Deck el aspecto de PS2, PS3 (XMB), PS4 o PS5, con fondos animados, tarjetas, colores y sonidos.">
+<meta property="og:title" content="PS XMB · Tu Steam Deck con estilo PlayStation">
+<meta property="og:description" content="Elige PS2, PS3, PS4 o PS5: cada una trae su fondo animado, sus tarjetas, su color y sus sonidos.">
+<meta property="og:image" content="https://projectsconsoles.github.io/img/ps-xmb/ps4.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d1a33">
+<link rel="stylesheet" href="../css/proyecto.css">
+</head>
+<body>
+<div class="wrap">
+<nav>
+<a class="brand" href="./">PS XMB</a>
+<div class="links"><a href="#consolas">Consolas</a><a href="#instalar">Instalar</a><a href="#requisitos">Qué se necesita</a></div>
+<a class="volver" href="../">← Todos los proyectos</a>
+</nav>
+
+<header class="hero">
+<div>
+<h1>Tu Steam Deck con <span>estilo PlayStation</span></h1>
+<p>Un plugin de Decky que cambia la pantalla de Inicio: eliges la consola desde su panel y cada una trae su fondo animado, sus tarjetas, su color y sus sonidos.</p>
+<div class="cta">
+<a class="btn main" href="#instalar">Instalar</a>
+<a class="btn ghost" href="https://github.com/ProjectsConsoles/PS-XMB">Ver el código</a>
+</div>
+</div>
+<div class="pantalla"><img src="../img/ps-xmb/ps4.jpg" alt="Inicio de la Steam Deck con el tema PS XMB en estilo PS4"></div>
+</header>
+
+<section id="consolas">
+<div class="kicker">Consolas</div>
+<h2>Cuatro estilos, uno para cada generación</h2>
+<p class="lead">También puedes volver al estilo normal de la Steam Deck cuando quieras, desde el mismo panel.</p>
+<div class="grid2">
+<figure class="figura"><img src="../img/ps-xmb/ps2.jpg" alt="Estilo PS2" loading="lazy"><figcaption><b>PS2</b><span>Anillo de orbes azules de fondo e íconos 3D que giran.</span></figcaption></figure>
+<figure class="figura"><img src="../img/ps-xmb/ps3.jpg" alt="Estilo PS3" loading="lazy"><figcaption><b>PS3</b><span>La ola del XMB y la columna vertical que se maneja con arriba y abajo.</span></figcaption></figure>
+<figure class="figura"><img src="../img/ps-xmb/ps4.jpg" alt="Estilo PS4" loading="lazy"><figcaption><b>PS4</b><span>Arcos "Flow" o partículas; la tarjeta seleccionada crece.</span></figcaption></figure>
+<figure class="figura"><img src="../img/ps-xmb/ps5.jpg" alt="Estilo PS5" loading="lazy"><figcaption><b>PS5</b><span>Símbolos △○✕□ y la imagen del juego de fondo por unos segundos.</span></figcaption></figure>
+</div>
+</section>
+
+<section>
+<div class="kicker">Funciones</div>
+<h2>Más que un fondo</h2>
+<div class="grid3">
+<div class="tarjeta"><h3>Sonidos por consola</h3><p>Con Audio Loader, los sonidos y la música cambian solos con la consola que elijas.</p></div>
+<div class="tarjeta"><h3>Portadas que sí caben</h3><p>Con una clave gratis de SteamGridDB baja portadas cuadradas y horizontales para que nada se vea recortado.</p></div>
+<div class="tarjeta"><h3>Juego a pantalla completa</h3><p>La página de cada juego ocupa toda la pantalla, con el color del tema en menús y teclado.</p></div>
+</div>
+</section>
+
+<section id="instalar">
+<div class="kicker">Instalar</div>
+<h2>Tres pasos desde la Steam Deck</h2>
+<p class="lead">PS XMB se instala desde su enlace de GitHub. Para actualizar, repite los mismos pasos con el mismo enlace.</p>
+<div class="grid3">
+<div class="tarjeta"><div class="n">1</div><h3>Modo desarrollador</h3><p>Abre el menú <b>···</b> → <b>Decky</b> → <b>Ajustes</b> y activa <b>Modo desarrollador</b>.</p></div>
+<div class="tarjeta"><div class="n">2</div><h3>Instalar desde URL</h3><p>En <b>Desarrollador</b>, elige <b>Instalar plugin desde URL</b> y pega este enlace:</p>
+<div class="codigo"><code id="url">https://github.com/ProjectsConsoles/PS-XMB/releases/latest/download/PS-XMB.zip</code><button type="button" onclick="copiar(this)">Copiar</button></div></div>
+<div class="tarjeta"><div class="n">3</div><h3>Elige tu consola</h3><p>Abre el panel de <b>PS XMB</b> en el menú de Decky y elige consola y color.</p></div>
+</div>
+</section>
+
+<section id="requisitos">
+<div class="kicker">Qué se necesita</div>
+<h2>Requisitos</h2>
+<ul class="lista">
+<li><b>Decky Loader</b> y <b><a href="https://github.com/DeckThemes/SDH-CssLoader">CSS Loader</a></b> (obligatorio): es el que muestra el tema. El tema lo instala el plugin solo.</li>
+<li><b><a href="https://github.com/EMERALD0874/SDH-AudioLoader">Audio Loader</a></b> (opcional): para los sonidos de cada consola. El panel del plugin te dice qué paquetes faltan.</li>
+<li><b>Clave de <a href="https://www.steamgriddb.com/profile/preferences/api">SteamGridDB</a></b> (opcional, gratis): se pega en el panel del plugin para las portadas.</li>
+</ul>
+</section>
+
+<div class="final">
+<h2>Dale otra cara a tu Steam Deck</h2>
+<p class="lead" style="margin:0 auto">Gratis y de código abierto (licencia MIT).</p>
+<div class="cta"><a class="btn main" href="https://github.com/ProjectsConsoles/PS-XMB/releases/latest">Descargar la última versión</a><a class="btn ghost" href="https://github.com/ProjectsConsoles/PS-XMB">GitHub</a></div>
+</div>
+
+<footer>
+<div class="fila"><div><a href="../">ProjectsConsoles</a><a href="https://github.com/ProjectsConsoles/PS-XMB">GitHub</a></div><div>© 2026 ProjectsConsoles</div></div>
+<p class="legal">PlayStation, PS2, PS3, PS4, PS5 y XMB son marcas de Sony Interactive Entertainment. Este proyecto no está afiliado ni respaldado por Sony. Los fondos son dibujos originales y no incluye material de Sony. La página del juego a pantalla completa se basa en Clean Gameview de SuchMeme (MIT).</p>
+</footer>
+</div>
+<script>
+function copiar(b){navigator.clipboard.writeText(document.getElementById('url').textContent).then(function(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar'},1600)})}
+</script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remote Play · Cualquier consola, desde un handheld</title>
+<meta name="description" content="Juega tus consolas reales desde la Steam Deck, la ROG Ally o una tableta Android: la imagen llega por la red desde una capturadora y el control entra a la consola como un mando USB gracias a un ESP32.">
+<meta property="og:title" content="Remote Play · Cualquier consola, desde un handheld">
+<meta property="og:description" content="La consola real, en tu portátil. Captura HDMI, streaming de baja latencia y control nativo por USB.">
+<meta property="og:image" content="https://projectsconsoles.github.io/img/remote-play/banner.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d1a33">
+<link rel="icon" href="../img/remote-play/icono.png">
+<link rel="stylesheet" href="../css/proyecto.css">
+</head>
+<body>
+<div class="wrap">
+<nav>
+<a class="brand" href="./"><img src="../img/remote-play/icono.png" alt="">Remote Play</a>
+<div class="links"><a href="#como-funciona">Cómo funciona</a><a href="#deck">Steam Deck</a><a href="#ally">ROG Ally</a><a href="#android">Android</a><a href="#pc">Juegos de PC</a></div>
+<a class="volver" href="../">← Todos los proyectos</a>
+</nav>
+
+<header class="hero">
+<div>
+<h1>Cualquier consola, <span>desde un handheld</span></h1>
+<p>Juega tu consola real desde la Steam Deck, la ROG Ally o una tableta Android. No es un emulador: la imagen sale de la consola por HDMI y tu control le llega como si fuera un mando conectado por USB.</p>
+<div class="cta">
+<a class="btn main" href="https://github.com/ProjectsConsoles/Remote-Play">Ver el código</a>
+<a class="btn ghost" href="#como-funciona">Cómo funciona</a>
+</div>
+</div>
+<div class="pantalla"><img src="../img/remote-play/deck-menu.jpg" alt="Menú de Remote Play en la Steam Deck"></div>
+</header>
+
+<section id="como-funciona">
+<div class="kicker">Cómo funciona</div>
+<h2>La consola real, por la red de tu casa</h2>
+<p class="lead">Una PC con Windows captura la imagen y la manda a tu portátil; un ESP32-S3 conectado a la consola recibe tus botones por Wi-Fi.</p>
+<div class="flujo" aria-label="Diagrama: consola, capturadora, PC con Windows y handheld; el control regresa por el ESP32-S3">
+<div class="caja">Consola<small>PS3, PS2, Xbox…</small></div><div class="flecha">→</div>
+<div class="caja">Capturadora HDMI<small>USB</small></div><div class="flecha">→</div>
+<div class="caja">PC con Windows<small>ffmpeg + NVENC</small></div><div class="flecha">→</div>
+<div class="caja">Tu handheld<small>video y audio</small></div><div class="flecha">→</div>
+<div class="caja">ESP32-S3<small>mando USB en la consola</small></div>
+</div>
+<div class="grid4">
+<div class="tarjeta"><div class="n">1</div><h3>Servidor</h3><p>La PC captura la consola y transmite video H.264 y audio por UDP con muy poco retraso.</p></div>
+<div class="tarjeta"><div class="n">2</div><h3>ESP32-S3</h3><p>Se conecta por USB a la consola y se hace pasar por su mando original.</p></div>
+<div class="tarjeta"><div class="n">3</div><h3>Cliente</h3><p>Tu portátil reproduce la imagen y manda el estado del control 120 veces por segundo.</p></div>
+<div class="tarjeta"><div class="n">4</div><h3>Desde el menú</h3><p>Eliges la consola y el ESP32 cambia de modo solo; también configuras el servidor a distancia.</p></div>
+</div>
+</section>
+
+<section>
+<div class="kicker">Consolas</div>
+<h2>Probado en consolas reales</h2>
+<div class="chips">
+<span class="chip">PlayStation 3</span>
+<span class="chip">PlayStation 2 (Open PS2 Loader)</span>
+<span class="chip">Xbox 360 (RGH/JTAG + Aurora)</span>
+<span class="chip">Xbox clásico (2001)</span>
+<span class="chip">PS4 / PS5 con chiaki-ng o PS Remote Play</span>
+<span class="chip">Xbox One / Series con su app</span>
+</div>
+<p class="nota">PS4, PS5 y Xbox One/Series no usan la capturadora: el menú abre la app de streaming que tengas instalada.</p>
+</section>
+
+<section id="deck">
+<div class="feature">
+<div class="texto">
+<div class="kicker">Steam Deck</div>
+<h2>Hecho para el Modo Juego</h2>
+<ul>
+<li>Reproductor con GStreamer para tener el menor retraso posible.</li>
+<li>Menús en mosaicos con transición fluida a 60 fps, manejados con el control.</li>
+<li>Abre chiaki-ng (PS4/PS5) y xbPlay (Xbox) desde el mismo menú.</li>
+<li>En los juegos de PC, la pantalla táctil y el trackpad funcionan como mouse.</li>
+</ul>
+</div>
+<div class="fotos"><img src="../img/remote-play/deck-menu.jpg" alt="Menú en la Steam Deck" loading="lazy"><img src="../img/remote-play/deck-servidor.jpg" alt="Configurar servidor en la Deck" loading="lazy"><img src="../img/remote-play/deck-cliente.jpg" alt="Configurar cliente en la Deck" loading="lazy"></div>
+</div>
+</section>
+
+<section id="ally">
+<div class="feature rev">
+<div class="texto">
+<div class="kicker">ROG Ally X</div>
+<h2>La misma experiencia en Windows</h2>
+<ul>
+<li>La misma interfaz que la Deck, en un programa para Windows.</li>
+<li>El control funciona aunque Armoury Crate esté en Modo Juego.</li>
+<li>PS4 y PS5 con chiaki-ng desde el menú.</li>
+</ul>
+</div>
+<div class="fotos"><img src="../img/remote-play/ally-menu.jpg" alt="Menú en la ROG Ally" loading="lazy"><img src="../img/remote-play/ally-servidor.jpg" alt="Configurar servidor en la Ally" loading="lazy"><img src="../img/remote-play/ally-info.jpg" alt="Colores del ESP32 en la Ally" loading="lazy"></div>
+</div>
+</section>
+
+<section id="android">
+<div class="feature">
+<div class="texto">
+<div class="kicker">Android</div>
+<h2>Tu tableta y un mando Bluetooth</h2>
+<ul>
+<li>Decodificación por hardware (MediaCodec), sin bibliotecas externas.</li>
+<li><b>Ritmo parejo</b>: quita los tirones que mete el Wi-Fi.</li>
+<li>Modo <b>Solo control</b>: la tableta es solo el mando, con la pantalla al mínimo.</li>
+<li>PS4/PS5 y Xbox One/Series abren PS Remote Play, Chiaki o la app de Xbox.</li>
+</ul>
+<p class="nota">Probado en una Samsung Galaxy Tab A9 con mando Bluetooth.</p>
+</div>
+<div class="fotos"><img src="../img/remote-play/android-menu.jpg" alt="Menú en Android" loading="lazy"><img src="../img/remote-play/android-servidor.jpg" alt="Configurar servidor en Android" loading="lazy"><img src="../img/remote-play/android-cliente.jpg" alt="Configurar cliente en Android" loading="lazy"></div>
+</div>
+</section>
+
+<section id="pc">
+<div class="feature rev">
+<div class="texto">
+<div class="kicker">Juegos de PC</div>
+<h2>También tus juegos de Windows</h2>
+<ul>
+<li>Transmite la pantalla de la PC con NVENC a unos 60 fps.</li>
+<li>La calidad se ajusta sola cuando la red se atora.</li>
+<li>Tu mando llega como un control de Xbox 360 virtual; el táctil mueve el mouse.</li>
+<li>El sonido sale solo en la tableta o la Deck, no en la PC.</li>
+</ul>
+<p class="nota">Necesita una tarjeta NVIDIA. Pronto: instalador con asistente que descarga todo lo necesario.</p>
+</div>
+<div class="pantalla"><img src="../img/remote-play/servidor-ventana.jpg" alt="Ventana del servidor en Windows" loading="lazy"></div>
+</div>
+</section>
+
+<div class="final">
+<h2>Arma tu propio Remote Play</h2>
+<p class="lead" style="margin:0 auto">El código, el firmware del ESP32 y las instrucciones están en GitHub.</p>
+<div class="cta"><a class="btn main" href="https://github.com/ProjectsConsoles/Remote-Play">Ir a GitHub</a><a class="btn ghost" href="https://www.patreon.com/ErickRamosCruz">Apóyalo en Patreon</a></div>
+</div>
+
+<footer>
+<div class="fila"><div><a href="../">ProjectsConsoles</a><a href="https://github.com/ProjectsConsoles/Remote-Play">GitHub</a></div><div>© 2026 ProjectsConsoles</div></div>
+<p class="legal">PlayStation, Xbox, Steam Deck y ROG Ally son marcas de sus respectivos dueños. Este proyecto no está afiliado ni respaldado por Sony, Microsoft, Valve ni ASUS.</p>
+</footer>
+</div>
+</body>
+</html>
