@@ -3,181 +3,136 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GGRep · Busca equipo, honra, vota y diviértete</title>
-<meta name="description" content="GGRep es la app de reputación entre jugadores: califica a tus compañeros, arma equipo con gente de buena reputación y chatea con tus amigos.">
-<meta property="og:title" content="GGRep · Busca equipo, honra, vota y diviértete">
-<meta property="og:description" content="La reputación de los jugadores, a la vista. Califica, arma equipo y juega con gente que sí vale la pena.">
-<meta property="og:image" content="https://projectsconsoles.github.io/img/og.jpg">
+<title>ProjectsConsoles · Proyectos</title>
+<meta name="description" content="Proyectos de ProjectsConsoles: desarrollos para Steam Deck y PC portátil, y apps móviles para Android e iOS.">
+<meta property="og:title" content="ProjectsConsoles · Proyectos">
+<meta property="og:description" content="Desarrollos para Steam Deck y PC portátil, y apps móviles para Android e iOS.">
+<meta property="og:image" content="https://projectsconsoles.github.io/img/proyectos/ps-xmb.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0d1a33">
 <link rel="icon" href="img/logo.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#070c18;--panel:rgba(19,35,74,.55);--line:#22345c;--txt:#dbe4f3;--muted:#8ea3c4;--accent:#38bdf8;--mint:#34d399;--gold:#facc15}
+:root{--bg:#070c18;--panel:rgba(19,35,74,.55);--line:#22345c;--txt:#dbe4f3;--muted:#8ea3c4;--accent:#38bdf8;--mint:#34d399}
 html{scroll-behavior:smooth}
 body{font-family:-apple-system,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--txt);line-height:1.6;
- background:radial-gradient(ellipse 80% 50% at 50% -10%,#1f4f9a 0%,rgba(31,79,154,0) 70%),radial-gradient(ellipse 60% 40% at 100% 40%,rgba(52,211,153,.12) 0%,rgba(52,211,153,0) 70%),linear-gradient(180deg,#0d1a33 0%,var(--bg) 60%);background-color:var(--bg)}
+ background:radial-gradient(ellipse 80% 50% at 50% -10%,#1f4f9a 0%,rgba(31,79,154,0) 70%),radial-gradient(ellipse 60% 40% at 100% 40%,rgba(52,211,153,.10) 0%,rgba(52,211,153,0) 70%),linear-gradient(180deg,#0d1a33 0%,var(--bg) 60%);background-color:var(--bg);min-height:100vh}
 a{color:var(--accent);text-decoration:none}
 .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
 nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
-.brand{display:flex;align-items:center;gap:12px;color:#fff;font-weight:800;font-size:22px}
-.brand img{width:40px;height:40px;border-radius:11px}
+.brand{color:#fff;font-weight:800;font-size:22px;letter-spacing:-.3px}
 nav .links a{color:var(--muted);margin-left:22px;font-weight:500}
 nav .links a:hover{color:#fff}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:48px 0 80px}
-.hero h1{font-size:64px;line-height:1.02;letter-spacing:-1.5px;color:#fff;font-weight:800}
+.hero{padding:56px 0 40px;max-width:760px}
+.hero h1{font-size:56px;line-height:1.04;letter-spacing:-1.4px;color:#fff;font-weight:800}
 .hero h1 span{background:linear-gradient(90deg,var(--accent),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{font-size:20px;color:var(--muted);margin:22px 0 32px;max-width:520px}
-.cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-.play{display:inline-flex;align-items:center;gap:12px;background:#000;border:1px solid #3b4a6b;border-radius:14px;padding:10px 20px;color:#fff}
-.play svg{width:28px;height:28px}
-.play small{display:block;font-size:11px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase}
-.play b{font-size:19px;font-weight:600}
-.ghost{color:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 20px;font-weight:600}
-.ghost:hover{border-color:var(--accent)}
-.phone{width:300px;aspect-ratio:9/20;border-radius:44px;background:#05080f;padding:11px;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 2px #2b3b5c;margin:0 auto}
-.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:34px;display:block}
-.hero .phone{transform:rotate(4deg)}
-section{padding:70px 0}
+.hero p{font-size:20px;color:var(--muted);margin-top:20px}
+section{padding:44px 0}
 .kicker{color:var(--mint);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:13px}
-h2{color:#fff;font-size:40px;line-height:1.1;letter-spacing:-.8px;margin:10px 0 14px}
-.lead{color:var(--muted);font-size:18px;max-width:620px}
-.feature{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:46px 0}
-.feature.rev .text{order:2}
-.feature ul{list-style:none;margin-top:18px}
-.feature li{padding-left:30px;position:relative;margin:10px 0;color:var(--txt)}
-.feature li:before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,var(--mint) 35%,rgba(52,211,153,.25) 40%)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
-.step{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px}
-.step .n{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#07101f;background:linear-gradient(135deg,var(--accent),var(--mint));margin-bottom:14px}
-.step h3{color:#fff;font-size:20px;margin-bottom:6px}
-.step p{color:var(--muted)}
-.ranks{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.rank{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;background:var(--panel)}
-.final{text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:56px 24px;margin:30px 0 70px}
-.final .cta{justify-content:center;margin-top:24px}
-footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+h2{color:#fff;font-size:36px;line-height:1.1;letter-spacing:-.8px;margin:8px 0 6px}
+.lead{color:var(--muted);font-size:17px;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.card:hover{border-color:#36507f;transform:translateY(-3px)}
+.shot{aspect-ratio:16/9;background:#05080f;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot.fit img{object-fit:contain;background:#05080f}
+.shot.app{display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#1f4f9a 0%,#0b1426 75%)}
+.shot.app img{width:auto;height:72%;object-fit:contain;border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{color:#fff;font-size:22px;letter-spacing:-.3px}
+.card p{color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:12.5px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:3px 11px;color:var(--txt)}
+.estado{font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 11px;background:rgba(52,211,153,.14);color:var(--mint)}
+.estado.pronto{background:rgba(56,189,248,.14);color:var(--accent)}
+.acciones{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.btn{display:inline-flex;align-items:center;border-radius:12px;padding:9px 16px;font-weight:600;font-size:15px}
+.btn.main{background:linear-gradient(135deg,var(--accent),var(--mint));color:#07101f}
+.btn.ghost{color:#fff;border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--accent)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 0 50px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 footer a{color:var(--muted);margin-right:18px}
 footer a:hover{color:#fff}
 @media (max-width:860px){
- .hero{grid-template-columns:1fr;text-align:center;padding-top:20px}
- .hero h1{font-size:44px}.hero p{margin-left:auto;margin-right:auto}.cta{justify-content:center}
- .feature,.feature.rev{grid-template-columns:1fr;gap:30px;text-align:center}
- .feature.rev .text{order:0}.feature ul{display:inline-block;text-align:left}
- .steps{grid-template-columns:1fr}h2{font-size:32px}nav .links{display:none}
- .phone{width:250px}
+ .hero h1{font-size:40px}.hero p{font-size:18px}
+ .grid{grid-template-columns:1fr}h2{font-size:30px}nav .links{display:none}
 }
 </style>
 </head>
 <body>
 <div class="wrap">
 <nav>
-<a class="brand" href="./"><img src="img/logo.png" alt="">GGRep</a>
-<div class="links"><a href="#funciones">Funciones</a><a href="#como-funciona">Cómo funciona</a><a href="/ggrep-legal/privacidad.html">Privacidad</a></div>
+<a class="brand" href="./">ProjectsConsoles</a>
+<div class="links"><a href="#handheld">Steam Deck / PC portátil</a><a href="#movil">Desarrollo móvil</a><a href="https://github.com/ProjectsConsoles">GitHub</a></div>
 </nav>
 
 <header class="hero">
-<div>
-<h1>Juega con gente que <span>sí vale la pena</span></h1>
-<p>GGRep es la app de reputación entre jugadores. Califica a tus compañeros después de cada partida, arma equipo con gente de buena reputación y deja atrás a los tóxicos.</p>
-<div class="cta">
-<span class="play" aria-label="Próximamente en Google Play">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34d399" d="M3.6 1.8 13.3 12l-9.7 10.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z"/><path fill="#38bdf8" d="m16.8 8.5-3.5 3.5-9.7-10.2c.3-.2.8-.2 1.2 0z"/><path fill="#facc15" d="m20.4 10.6-3.6-2.1-3.5 3.5 3.5 3.5 3.6-2.1c.8-.5.8-2.3 0-2.8z"/><path fill="#f472b6" d="m13.3 12 3.5 3.5L4.8 22.2c-.4.2-.9.2-1.2 0z"/></svg>
-<span><small>Próximamente en</small><b>Google Play</b></span>
-</span>
-<a class="ghost" href="#funciones">Ver funciones</a>
-</div>
-</div>
-<div class="phone"><img src="img/lobby.jpg" alt="Sala de GGRep con el equipo listo para jugar"></div>
+<h1>Proyectos para <span>jugar mejor</span>, donde sea.</h1>
+<p>Lo que voy construyendo: herramientas para Steam Deck y PC portátiles, y apps móviles para Android e iOS.</p>
 </header>
-</div>
 
-<section id="funciones">
-<div class="wrap">
-<span class="kicker">Funciones</span>
-<h2>Todo lo que necesitas para jugar mejor acompañado</h2>
-<p class="lead">Reputación, equipos, salas y chat en una sola app, para los juegos que ya juegas.</p>
+<section id="handheld">
+<div class="kicker">Categoría</div>
+<h2>Steam Deck / PC portátil</h2>
+<p class="lead">Temas, plugins y clientes para consolas portátiles con SteamOS o Windows.</p>
+<div class="grid">
 
-<div class="feature">
-<div class="text">
-<h2>Tu reputación como jugador</h2>
-<p class="lead">Cada partida suma. Recibe honores de tus compañeros y sube de rango.</p>
-<ul>
-<li>Puntos de honor y rango visibles para todos</li>
-<li>Nivel de toxicidad según los reportes de la comunidad</li>
-<li>Lo que más te reconocen: juego en equipo, liderazgo, buena vibra…</li>
-</ul>
-<div class="ranks"><span class="rank">◆ Novato</span><span class="rank">✔ Confiable</span><span class="rank">★ Veterano</span><span class="rank">👑 Leyenda</span></div>
+<article class="card">
+<div class="shot"><img src="img/proyectos/ps-xmb.jpg" alt="Pantalla de inicio de la Steam Deck con el tema PS XMB estilo PS4" loading="lazy"></div>
+<div class="body">
+<div class="tags"><span class="estado">Disponible</span><span class="tag">Decky</span><span class="tag">React</span><span class="tag">CSS Loader</span></div>
+<h3>PS XMB</h3>
+<p>Plugin de Decky que convierte el inicio de la Steam Deck en una pantalla estilo PlayStation: PS2, PS3 (XMB), PS4 o PS5, con fondos animados, colores, portadas y sonidos.</p>
+<div class="acciones"><a class="btn main" href="https://github.com/ProjectsConsoles/PS-XMB/releases">Descargar</a><a class="btn ghost" href="https://github.com/ProjectsConsoles/PS-XMB">Código</a></div>
 </div>
-<div class="phone"><img src="img/home.jpg" alt="Tarjeta de reputación con puntos de honor y rango" loading="lazy"></div>
-</div>
+</article>
 
-<div class="feature rev">
-<div class="text">
-<h2>Califica a tus compañeros</h2>
-<p class="lead">Al terminar la partida tienes 24 horas para calificar a cada compañero.</p>
-<ul>
-<li>Seis honores: juego en equipo, comunicación, habilidad, buena vibra, liderazgo y deportividad</li>
-<li>Reporta si alguien fue tóxico</li>
-<li>Las calificaciones son anónimas</li>
-</ul>
+<article class="card">
+<div class="shot fit"><img src="img/proyectos/remote-play-deck.jpg" alt="Menú de Remote Play en la Steam Deck" loading="lazy"></div>
+<div class="body">
+<div class="tags"><span class="estado">Funcional</span><span class="tag">Python</span><span class="tag">ffmpeg</span><span class="tag">ESP32-S3</span></div>
+<h3>Remote Play para Steam Deck y ROG Ally</h3>
+<p>Juega tus consolas desde la portátil: un servidor en Windows transmite la imagen de la capturadora y un ESP32 recibe los controles por Wi-Fi y se presenta a la consola como un mando USB. También transmite juegos de PC.</p>
+<div class="acciones"><a class="btn ghost" href="https://github.com/ProjectsConsoles/Remote-Play">Código</a></div>
 </div>
-<div class="phone"><img src="img/rate.jpg" alt="Pantalla para dar honores a un compañero" loading="lazy"></div>
-</div>
+</article>
 
-<div class="feature">
-<div class="text">
-<h2>Arma tu equipo y abre la sala</h2>
-<p class="lead">Elige el juego, invita jugadores filtrando por conexión, rango y toxicidad, y comiencen cuando todos estén listos.</p>
-<ul>
-<li>Busca jugadores conectados con buena reputación</li>
-<li>Sala en tiempo real con estado de "listo"</li>
-<li>Al terminar, la partida queda lista para calificar</li>
-</ul>
-</div>
-<div class="phone"><img src="img/team.jpg" alt="Equipo completo y búsqueda de jugadores por reputación" loading="lazy"></div>
-</div>
-
-<div class="feature rev">
-<div class="text">
-<h2>Chatea con tus amigos</h2>
-<p class="lead">Mensajes directos con tus amigos y chat dentro de cada sala para organizar la siguiente partida.</p>
-<ul>
-<li>Avisos de mensajes nuevos</li>
-<li>Agrega amigos desde su perfil</li>
-<li>Consulta su rango y sus últimas partidas antes de invitarlos</li>
-</ul>
-</div>
-<div class="phone"><img src="img/chat.jpg" alt="Conversación entre amigos en GGRep" loading="lazy"></div>
-</div>
 </div>
 </section>
 
-<section id="como-funciona">
-<div class="wrap">
-<span class="kicker">Cómo funciona</span>
-<h2>Tres pasos y a jugar</h2>
-<div class="steps">
-<div class="step"><div class="n">1</div><h3>Crea tu cuenta</h3><p>Elige tu gamertag, los juegos que juegas y tu horario.</p></div>
-<div class="step"><div class="n">2</div><h3>Arma equipo</h3><p>Invita a jugadores con buena reputación o a tus amigos y abre la sala.</p></div>
-<div class="step"><div class="n">3</div><h3>Califica</h3><p>Al terminar, da honores y reporta a los tóxicos. La comunidad mejora con cada partida.</p></div>
+<section id="movil">
+<div class="kicker">Categoría</div>
+<h2>Desarrollo móvil</h2>
+<p class="lead">Apps para Android e iOS.</p>
+<div class="grid">
+
+<article class="card">
+<div class="shot app"><img src="img/logo.png" alt="Logo de GGRep" loading="lazy"></div>
+<div class="body">
+<div class="tags"><span class="estado pronto">Próximamente en Google Play</span><span class="tag">Kotlin Multiplatform</span><span class="tag">Compose</span><span class="tag">Supabase</span></div>
+<h3>GGRep</h3>
+<p>La app de reputación entre jugadores: califica a tus compañeros, arma equipo con gente de buena reputación y chatea con tus amigos. Android e iOS con un solo código.</p>
+<div class="acciones"><a class="btn main" href="ggrep/">Ver GGRep</a></div>
 </div>
+</article>
+
+<article class="card">
+<div class="shot fit"><img src="img/proyectos/remote-play-android.jpg" alt="Menú de Remote Play en una tableta Android" loading="lazy"></div>
+<div class="body">
+<div class="tags"><span class="estado">Funcional</span><span class="tag">Kotlin</span><span class="tag">MediaCodec</span><span class="tag">UDP</span></div>
+<h3>Remote Play para Android</h3>
+<p>El cliente de Remote Play para tabletas y teléfonos: recibe el video con baja latencia, usa tu mando por Bluetooth y ajusta la calidad según la red.</p>
+<div class="acciones"><a class="btn ghost" href="https://github.com/ProjectsConsoles/Remote-Play/tree/main/android-client">Código</a></div>
+</div>
+</article>
+
 </div>
 </section>
-
-<div class="wrap">
-<div class="final">
-<span class="kicker">Muy pronto</span>
-<h2>GGRep llega a Google Play</h2>
-<p class="lead" style="margin:0 auto">Gratis, con una compra opcional para quitar los anuncios.</p>
-<div class="cta">
-<span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34d399" d="M3.6 1.8 13.3 12l-9.7 10.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z"/><path fill="#38bdf8" d="m16.8 8.5-3.5 3.5-9.7-10.2c.3-.2.8-.2 1.2 0z"/><path fill="#facc15" d="m20.4 10.6-3.6-2.1-3.5 3.5 3.5 3.5 3.6-2.1c.8-.5.8-2.3 0-2.8z"/><path fill="#f472b6" d="m13.3 12 3.5 3.5L4.8 22.2c-.4.2-.9.2-1.2 0z"/></svg><span><small>Próximamente en</small><b>Google Play</b></span></span>
-</div>
-</div>
 
 <footer>
-<div><a href="/ggrep-legal/privacidad.html">Política de privacidad</a><a href="/ggrep-legal/terminos.html">Condiciones del Servicio</a><a href="/ggrep-legal/eliminar-cuenta.html">Eliminar mi cuenta</a></div>
-<div>© 2026 ProjectsConsoles · <a href="mailto:erickerick.553030@gmail.com">Contacto</a></div>
+<div><a href="https://github.com/ProjectsConsoles">GitHub</a><a href="ggrep/">GGRep</a></div>
+<div>© 2026 ProjectsConsoles</div>
 </footer>
 </div>
 </body>
