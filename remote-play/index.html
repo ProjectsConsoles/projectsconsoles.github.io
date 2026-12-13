@@ -14,6 +14,13 @@
 <link rel="stylesheet" href="../css/proyecto.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-consola" viewBox="0 0 48 48"><rect x="5" y="15" width="38" height="18" rx="4"/><path d="M11 24h15"/><path d="M9 33l-1 4M39 33l1 4"/><circle class="relleno" cx="36" cy="24" r="2.2"/><path d="M31 20v8"/></symbol>
+<symbol id="i-capturadora" viewBox="0 0 48 48"><rect x="7" y="13" width="26" height="22" rx="4"/><path d="M13 20h14l-2 4H15z"/><circle class="relleno" cx="13" cy="30" r="1.6"/><path d="M33 24h5a3 3 0 0 1 3 3v9"/><rect x="38" y="36" width="6" height="5" rx="1"/></symbol>
+<symbol id="i-pc" viewBox="0 0 48 48"><rect x="5" y="7" width="38" height="26" rx="3"/><path d="M24 33v7M16 41h16"/><path d="M20 15l10 5-10 5z"/></symbol>
+<symbol id="i-handheld" viewBox="0 0 48 48"><path d="M10 14h28a8 8 0 0 1 8 8v4a8 8 0 0 1-8 8H10a8 8 0 0 1-8-8v-4a8 8 0 0 1 8-8z"/><rect x="15" y="18" width="18" height="12" rx="1.5"/><path d="M6.5 24h5M9 21.5v5"/><circle class="relleno" cx="39" cy="21.5" r="1.5"/><circle class="relleno" cx="41.5" cy="25.5" r="1.5"/><circle class="relleno" cx="36.5" cy="25.5" r="1.5"/></symbol>
+<symbol id="i-esp32" viewBox="0 0 48 48"><rect x="13" y="13" width="22" height="22" rx="3"/><rect x="19" y="19" width="10" height="10" rx="1.5"/><path d="M18 13V7M24 13V7M30 13V7M18 41v-6M24 41v-6M30 41v-6M13 18H7M13 24H7M13 30H7M41 18h-6M41 24h-6M41 30h-6"/></symbol>
+</svg>
 <div class="wrap">
 <nav>
 <a class="brand" href="./"><img src="../img/remote-play/icono.png" alt="">Remote Play</a>
@@ -37,12 +44,9 @@
 <div class="kicker">Cómo funciona</div>
 <h2>La consola real, por la red de tu casa</h2>
 <p class="lead">Una PC con Windows captura la imagen y la manda a tu portátil; un ESP32-S3 conectado a la consola recibe tus botones por Wi-Fi.</p>
-<div class="flujo" aria-label="Diagrama: consola, capturadora, PC con Windows y handheld; el control regresa por el ESP32-S3">
-<div class="caja">Consola<small>PS3, PS2, Xbox…</small></div><div class="flecha">→</div>
-<div class="caja">Capturadora HDMI<small>USB</small></div><div class="flecha">→</div>
-<div class="caja">PC con Windows<small>ffmpeg + NVENC</small></div><div class="flecha">→</div>
-<div class="caja">Tu handheld<small>video y audio</small></div><div class="flecha">→</div>
-<div class="caja">ESP32-S3<small>mando USB en la consola</small></div>
+<div class="diagrama" role="img" aria-label="La imagen va de la consola a la capturadora, a la PC con Windows y a tu handheld; tu control regresa del handheld al ESP32-S3 por Wi-Fi y entra a la consola por USB">
+<div class="carril"><div class="carril-titulo">Imagen y sonido</div><div class="nodos"><div class="nodo"><div class="icono"><svg><use href="#i-consola"/></svg></div><div class="txt"><b>Consola</b><small>PS3, PS2, Xbox…</small></div></div><div class="flecha"><span>HDMI</span><svg class="h" viewBox="0 0 100 14" preserveAspectRatio="none"><path class="linea" d="M2 7h88"/><path d="M90 2l8 5-8 5"/></svg><svg class="v" viewBox="0 0 16 40"><path class="linea" d="M8 2v28"/><path d="M3 30l5 8 5-8"/></svg></div><div class="nodo"><div class="icono"><svg><use href="#i-capturadora"/></svg></div><div class="txt"><b>Capturadora</b><small>HDMI a USB</small></div></div><div class="flecha"><span>USB</span><svg class="h" viewBox="0 0 100 14" preserveAspectRatio="none"><path class="linea" d="M2 7h88"/><path d="M90 2l8 5-8 5"/></svg><svg class="v" viewBox="0 0 16 40"><path class="linea" d="M8 2v28"/><path d="M3 30l5 8 5-8"/></svg></div><div class="nodo"><div class="icono"><svg><use href="#i-pc"/></svg></div><div class="txt"><b>PC con Windows</b><small>ffmpeg + NVENC</small></div></div><div class="flecha"><span>Wi-Fi</span><svg class="h" viewBox="0 0 100 14" preserveAspectRatio="none"><path class="linea" d="M2 7h88"/><path d="M90 2l8 5-8 5"/></svg><svg class="v" viewBox="0 0 16 40"><path class="linea" d="M8 2v28"/><path d="M3 30l5 8 5-8"/></svg></div><div class="nodo"><div class="icono"><svg><use href="#i-handheld"/></svg></div><div class="txt"><b>Tu handheld</b><small>Deck, Ally o tableta</small></div></div></div></div>
+<div class="carril regreso"><div class="carril-titulo">Tu control</div><div class="nodos"><div class="nodo"><div class="icono"><svg><use href="#i-handheld"/></svg></div><div class="txt"><b>Tu handheld</b><small>lee tus botones</small></div></div><div class="flecha"><span>Wi-Fi · 120 Hz</span><svg class="h" viewBox="0 0 100 14" preserveAspectRatio="none"><path class="linea" d="M2 7h88"/><path d="M90 2l8 5-8 5"/></svg><svg class="v" viewBox="0 0 16 40"><path class="linea" d="M8 2v28"/><path d="M3 30l5 8 5-8"/></svg></div><div class="nodo"><div class="icono"><svg><use href="#i-esp32"/></svg></div><div class="txt"><b>ESP32-S3</b><small>se hace pasar por el mando</small></div></div><div class="flecha"><span>USB</span><svg class="h" viewBox="0 0 100 14" preserveAspectRatio="none"><path class="linea" d="M2 7h88"/><path d="M90 2l8 5-8 5"/></svg><svg class="v" viewBox="0 0 16 40"><path class="linea" d="M8 2v28"/><path d="M3 30l5 8 5-8"/></svg></div><div class="nodo"><div class="icono"><svg><use href="#i-consola"/></svg></div><div class="txt"><b>Consola</b><small>como un mando real</small></div></div></div></div>
 </div>
 <div class="grid4">
 <div class="tarjeta"><div class="n">1</div><h3>Servidor</h3><p>La PC captura la consola y transmite video H.264 y audio por UDP con muy poco retraso.</p></div>
