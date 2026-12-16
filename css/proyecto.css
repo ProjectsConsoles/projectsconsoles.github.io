@@ -81,6 +81,10 @@ h3{color:#fff;font-size:20px;margin-bottom:6px}
 .nota{color:var(--muted);font-size:14px;margin-top:14px}
 .final{text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:50px 24px;margin:30px 0 60px}
 .final .cta{justify-content:center;margin-top:24px}
+.final .descargas{margin-top:34px}
+.final .descargas .kicker{margin-top:26px}
+.final .descargas .kicker:first-child{margin-top:0}
+.final .descargas .cta{margin-top:12px}
 footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);font-size:14px}
 footer .fila{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 footer a{color:var(--muted);margin-right:18px}
