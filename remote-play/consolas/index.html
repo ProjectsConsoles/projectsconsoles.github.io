@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configura tu consola · Remote Play</title>
+<meta name="description" content="Cómo preparar tu PS3, PS2, Xbox 360 o Xbox clásico para usarla con Remote Play y el ESP32-S3.">
+<meta property="og:title" content="Configura tu consola · Remote Play">
+<meta property="og:description" content="PS3, PS2, Xbox 360 y Xbox clásico: lo que necesita cada consola para recibir tu control.">
+<meta property="og:image" content="https://projectsconsoles.github.io/img/remote-play/banner.jpg">
+<meta name="theme-color" content="#0d1a33">
+<link rel="icon" href="../../img/remote-play/icono.png">
+<link rel="stylesheet" href="../../css/proyecto.css?v=2">
+<style>
+.saltos{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.saltos a{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:9px 16px 9px 12px;color:#fff;font-weight:600}
+.saltos a:hover{border-color:var(--accent)}
+.saltos i{width:12px;height:12px;border-radius:50%;box-shadow:0 0 10px currentColor}
+.consola{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:28px}
+.consola>*{min-width:0}
+.cabeza{display:flex;align-items:center;gap:16px}
+.cabeza .punto{width:18px;height:18px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 16px currentColor}
+.cabeza h2{margin:0}
+.req{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.req span{border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:14px;font-weight:600;background:rgba(11,20,38,.6)}
+.req span.ok{border-color:rgba(52,211,153,.5);color:var(--mint)}
+.req span.mod{border-color:rgba(250,204,21,.45);color:var(--gold)}
+.lista-pasos{list-style:none;counter-reset:p;display:flex;flex-direction:column;gap:14px;margin-top:22px}
+.lista-pasos li{counter-increment:p;position:relative;padding-left:48px;color:var(--muted)}
+.lista-pasos li b{color:#fff}
+.lista-pasos li:before{content:counter(p);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#07101f;background:linear-gradient(135deg,var(--accent),var(--mint))}
+code{background:#0b1426;border:1px solid var(--line);border-radius:7px;padding:1px 7px;color:#fff;font-size:.92em;overflow-wrap:anywhere}
+pre{background:#0b1426;border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:#fff;margin-top:10px;overflow-x:auto;font-size:14px}
+.ilustracion{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px}
+.ilustracion svg{width:100%;height:auto;display:block}
+.ilustracion figcaption{color:var(--muted);font-size:14px;margin-top:12px;text-align:center}
+.aviso{border-left:3px solid var(--gold);background:rgba(250,204,21,.07);border-radius:0 14px 14px 0;padding:12px 16px;color:var(--txt);font-size:15px;margin-top:18px}
+.aviso b{color:var(--gold)}
+.dato{border-left:3px solid var(--accent);background:rgba(56,189,248,.07);border-radius:0 14px 14px 0;padding:12px 16px;color:var(--txt);font-size:15px;margin-top:18px}
+.dato b{color:var(--accent)}
+.modos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.modo{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center}
+.modo .led{width:34px;height:34px;border-radius:50%;margin:0 auto 10px;box-shadow:0 0 22px currentColor;animation:brillo 2.4s ease-in-out infinite}
+.modo b{color:#fff;display:block}
+.modo small{color:var(--muted)}
+@keyframes brillo{50%{opacity:.45}}
+.hilos{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+.hilos td,.hilos th{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left}
+.hilos th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.8px}
+.hilos i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px;border:1px solid rgba(255,255,255,.3)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-top:16px}
+details summary{color:#fff;font-weight:700;cursor:pointer}
+details p{color:var(--muted);margin-top:10px}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.separa{height:1px;background:var(--line);margin:20px 0 0}
+@media (prefers-reduced-motion:reduce){.modo .led{animation:none}}
+@media (max-width:860px){
+ .consola{grid-template-columns:minmax(0,1fr);gap:24px}
+ .modos{grid-template-columns:1fr 1fr}
+ .apps{grid-template-columns:1fr}
+ .saltos{justify-content:center}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<a class="brand" href="../"><img src="../../img/remote-play/icono.png" alt="">Remote Play</a>
+<div class="links"><a href="#modo">Modo del ESP32</a><a href="#ps3">PS3</a><a href="#ps2">PS2</a><a href="#xbox360">Xbox 360</a><a href="#xbox">Xbox clásico</a></div>
+<a class="volver" href="../instalar/">← Volver a la instalación</a>
+</nav>
+
+<header style="padding:30px 0 10px">
+<div class="kicker">Último paso</div>
+<h1 style="font-size:52px;line-height:1.05;letter-spacing:-1.3px;color:#fff;font-weight:800;margin-top:10px">Configura <span style="background:linear-gradient(90deg,var(--accent),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent">tu consola</span></h1>
+<p class="lead" style="margin-top:16px">El ESP32-S3 se hace pasar por el mando de cada consola. La PS3 lo acepta tal cual; las demás necesitan un poco de preparación. Busca la tuya.</p>
+<div class="saltos">
+<a href="#ps3"><i style="color:#facc15;background:#facc15"></i>PS3</a>
+<a href="#ps2"><i style="color:#3b82f6;background:#3b82f6"></i>PS2</a>
+<a href="#xbox360"><i style="color:#a855f7;background:#a855f7"></i>Xbox 360</a>
+<a href="#xbox"><i style="color:#22c55e;background:#22c55e"></i>Xbox clásico</a>
+<a href="#otras"><i style="color:#38bdf8;background:#38bdf8"></i>PS4, PS5 y Xbox One</a>
+</div>
+</header>
+
+<section id="modo">
+<div class="kicker">Antes que nada</div>
+<h2>El modo del ESP32</h2>
+<p class="lead">Cada consola necesita que el ESP32 se presente distinto por USB. El modo se guarda en la placa y el LED te dice cuál tiene.</p>
+<div class="modos">
+<div class="modo"><div class="led" style="color:#facc15;background:#facc15"></div><b>PS3</b><small>amarillo</small></div>
+<div class="modo"><div class="led" style="color:#3b82f6;background:#3b82f6;animation-delay:.6s"></div><b>PS2 / OPL</b><small>azul</small></div>
+<div class="modo"><div class="led" style="color:#a855f7;background:#a855f7;animation-delay:1.2s"></div><b>Xbox 360</b><small>morado</small></div>
+<div class="modo"><div class="led" style="color:#22c55e;background:#22c55e;animation-delay:1.8s"></div><b>Xbox clásico</b><small>verde</small></div>
+</div>
+<div class="consola">
+<div>
+<h3>Desde el cliente (lo normal)</h3>
+<p style="color:var(--muted)">En <b style="color:#fff">Streaming</b> o <b style="color:#fff">Solo control</b>, elige la consola: el cliente le manda el modo al ESP32 y la placa se reinicia sola. El control tarda unos 2 a 4 segundos en responder.</p>
+</div>
+<div>
+<h3>Con el botón BOOT</h3>
+<p style="color:var(--muted)">Con la placa ya encendida, mantén <b style="color:#fff">BOOT</b> como 1.5 segundos: el LED empieza a cambiar de color. Suéltalo en el color de tu consola.</p>
+</div>
+</div>
+</section>
+
+<div class="separa"></div>
+
+<section id="ps3">
+<div class="cabeza"><span class="punto" style="color:#facc15;background:#facc15"></span><h2>PS3</h2></div>
+<div class="req"><span class="ok">Sin modificar</span><span>Modo amarillo</span></div>
+<div class="consola">
+<div>
+<ol class="lista-pasos">
+<li>Conecta el ESP32 a un puerto <b>USB de la PS3</b> con un cable de datos.</li>
+<li>Elige <b>PS3</b> en el cliente (o deja el LED en <b>amarillo</b>).</li>
+<li>Prende la consola. Para el <b>botón PS</b> (el del centro), presiona <b>SELECT + R1</b>.</li>
+</ol>
+<div class="dato"><b>Tip:</b> el acorde del botón PS se cambia en <b>Configurar cliente → Acorde para el botón PS</b>.</div>
+</div>
+<figure class="ilustracion">
+<svg viewBox="0 0 420 220" role="img" aria-label="El ESP32 conectado por USB al frente de la PS3">
+<defs><linearGradient id="a1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>
+<rect x="20" y="70" width="230" height="80" rx="16" fill="#111827" stroke="#334155" stroke-width="2"/>
+<path d="M30 110h150" stroke="#1f2937" stroke-width="6" stroke-linecap="round"/>
+<text x="135" y="140" text-anchor="middle" font-family="Segoe UI,Arial" font-size="15" font-weight="800" fill="#cbd5e1" letter-spacing="2">PS3</text>
+<rect x="206" y="92" width="22" height="10" rx="2" fill="#9aa3b2"/>
+<rect x="206" y="112" width="22" height="10" rx="2" fill="#9aa3b2"/>
+<path d="M228 97c50 0 50 -40 95 -40" fill="none" stroke="url(#a1)" stroke-width="4" stroke-linecap="round"><animate attributeName="stroke-dasharray" values="0 300;300 0" dur="2s" fill="freeze"/></path>
+<rect x="318" y="30" width="82" height="56" rx="9" fill="#14325f" stroke="#2f4a7a" stroke-width="2"/>
+<text x="359" y="62" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" font-weight="700" fill="#dbe4f3">ESP32-S3</text>
+<circle cx="390" cy="40" r="5" fill="#facc15"><animate attributeName="opacity" values="1;.4;1" dur="1.6s" repeatCount="indefinite"/></circle>
+<g font-family="Segoe UI,Arial" font-weight="700" fill="#fff" font-size="13">
+<rect x="250" y="160" width="74" height="34" rx="10" fill="#1e293b" stroke="#334155"/><text x="287" y="182" text-anchor="middle">SELECT</text>
+<text x="337" y="182" text-anchor="middle" fill="#8ea3c4">+</text>
+<rect x="350" y="160" width="50" height="34" rx="10" fill="#1e293b" stroke="#334155"/><text x="375" y="182" text-anchor="middle">R1</text>
+<text x="230" y="182" text-anchor="end" fill="#8ea3c4" font-weight="600">Botón PS =</text>
+</g>
+</svg>
+<figcaption>La PS3 lo reconoce como su control de siempre.</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="ps2">
+<div class="cabeza"><span class="punto" style="color:#3b82f6;background:#3b82f6"></span><h2>PS2</h2></div>
+<div class="req"><span class="mod">Open PS2 Loader 1.0 o más nuevo</span><span>Modo azul</span></div>
+<div class="consola">
+<div>
+<p class="lead" style="font-size:16px">La PS2 no acepta controles USB por sí sola: los juegos los ven gracias a <b style="color:#fff">PADEMU</b>, que viene dentro de <a href="https://github.com/ps2homebrew/Open-PS2-Loader">Open PS2 Loader</a> (OPL).</p>
+<ol class="lista-pasos">
+<li>Conecta el ESP32 a un puerto <b>USB de la PS2</b>.</li>
+<li>Elige <b>PS2</b> en el cliente (LED <b>azul</b>).</li>
+<li>Abre OPL, entra a la configuración <b>del juego</b> (no la global) y abre <b>PADEMU</b>.</li>
+<li>Actívalo, pon el puerto que vas a usar en modo <b>USB</b> y guarda.</li>
+<li>Arranca el juego desde OPL.</li>
+</ol>
+<div class="aviso"><b>Ojo:</b> PADEMU se activa juego por juego. Si un juego no responde, revisa que tenga su propio PADEMU encendido.</div>
+</div>
+<figure class="ilustracion">
+<svg viewBox="0 0 420 240" role="img" aria-label="Pantalla de configuración de PADEMU en OPL con el puerto en modo USB">
+<rect x="10" y="10" width="400" height="220" rx="16" fill="#0b1426" stroke="#22345c" stroke-width="2"/>
+<text x="34" y="48" font-family="Segoe UI,Arial" font-size="18" font-weight="800" fill="#fff">PADEMU</text>
+<text x="386" y="48" text-anchor="end" font-family="Segoe UI,Arial" font-size="12" fill="#8ea3c4">configuración del juego</text>
+<g font-family="Segoe UI,Arial" font-size="15">
+<rect x="28" y="66" width="364" height="40" rx="10" fill="#13234a"/>
+<text x="46" y="92" fill="#dbe4f3">Activar PADEMU</text>
+<rect x="320" y="76" width="54" height="22" rx="11" fill="#34d399"/><circle cx="363" cy="87" r="8" fill="#fff"/>
+<rect x="28" y="114" width="364" height="40" rx="10" fill="#13234a" stroke="#38bdf8" stroke-width="2"/>
+<text x="46" y="140" fill="#dbe4f3">Puerto 1</text>
+<text x="374" y="140" text-anchor="end" font-weight="800" fill="#38bdf8">USB</text>
+<rect x="28" y="162" width="364" height="40" rx="10" fill="#13234a"/>
+<text x="46" y="188" fill="#8ea3c4">Puerto 2</text>
+<text x="374" y="188" text-anchor="end" fill="#8ea3c4">Desactivado</text>
+</g>
+</svg>
+<figcaption>Los nombres exactos cambian un poco según la versión de OPL; la <a href="https://github.com/ps2homebrew/Open-PS2-Loader/wiki">wiki de OPL</a> tiene la referencia al día.</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="xbox360">
+<div class="cabeza"><span class="punto" style="color:#a855f7;background:#a855f7"></span><h2>Xbox 360</h2></div>
+<div class="req"><span class="mod">RGH o JTAG</span><span class="mod">Aurora</span><span class="mod">DashLaunch</span><span>Modo morado</span></div>
+<div class="consola">
+<div>
+<p class="lead" style="font-size:16px">La Xbox 360 solo acepta controles con chip de Microsoft. Con el plugin <b style="color:#fff">hiddriver360</b> acepta el ESP32. Usa la <a href="https://github.com/sudoxyz/hiddriver360/releases/tag/v0.6-patch">versión parchada v0.6-patch</a>, no la v0.6-beta oficial.</p>
+<ol class="lista-pasos">
+<li>Copia <code>hiddriver.xex</code> a la <b>misma memoria USB desde la que arranca DashLaunch</b> (por ejemplo <code>Usb:\hiddriver.xex</code>), no al disco duro interno.</li>
+<li>Agrega el plugin en la sección <code>[Plugins]</code> del <code>launch.ini</code> que usa DashLaunch:
+<pre>[Plugins]
+plugin2 = Usb:\hiddriver.xex</pre></li>
+<li><b>Apaga y prende</b> la consola por completo.</li>
+<li>Elige <b>Xbox 360</b> en el cliente (LED <b>morado</b>) y conecta el ESP32 a un puerto USB de la consola.</li>
+</ol>
+<div class="aviso"><b>Por qué no en el disco duro:</b> cuando DashLaunch carga los plugins, el disco interno (<code>Hdd1:</code>) todavía no está listo y el plugin no se carga.</div>
+<details><summary>Si no carga: tengo varios launch.ini</summary><p>Puede haber copias de <code>launch.ini</code> en distintas unidades y solo una es la que DashLaunch lee. Para saber cuál, conéctate por XBDM al puerto 730, manda el comando <code>modules</code> y compara las rutas con las que aparecen cargadas. Ahí mismo confirmas que <code>hiddriver.xex</code> quedó cargado.</p></details>
+</div>
+<figure class="ilustracion">
+<svg viewBox="0 0 420 250" role="img" aria-label="La memoria USB con launch.ini y hiddriver.xex juntos">
+<rect x="20" y="40" width="150" height="70" rx="12" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+<rect x="170" y="58" width="34" height="34" rx="4" fill="#9aa3b2"/>
+<text x="95" y="82" text-anchor="middle" font-family="Segoe UI,Arial" font-size="15" font-weight="800" fill="#fff">USB</text>
+<text x="95" y="100" text-anchor="middle" font-family="Segoe UI,Arial" font-size="11" fill="#8ea3c4">la de DashLaunch</text>
+<path d="M95 112v24" stroke="#a855f7" stroke-width="3" stroke-linecap="round"/>
+<g font-family="Consolas,Menlo,monospace" font-size="14">
+<rect x="20" y="140" width="190" height="38" rx="9" fill="#13234a" stroke="#a855f7" stroke-width="2"/>
+<text x="36" y="164" fill="#fff">launch.ini</text>
+<rect x="20" y="186" width="190" height="38" rx="9" fill="#13234a" stroke="#a855f7" stroke-width="2"/>
+<text x="36" y="210" fill="#fff">hiddriver.xex</text>
+<rect x="232" y="140" width="170" height="84" rx="10" fill="#0b1426" stroke="#22345c"/>
+<text x="246" y="166" fill="#8ea3c4">[Plugins]</text>
+<text x="246" y="190" fill="#34d399">plugin2 =</text>
+<text x="246" y="212" fill="#34d399">Usb:\hiddriver.xex</text>
+</g>
+<path d="M212 158h16" stroke="#475569" stroke-width="2" stroke-dasharray="4 4"/>
+<g font-family="Segoe UI,Arial">
+<rect x="250" y="40" width="152" height="70" rx="12" fill="#1e293b" stroke="#ef4444" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="326" y="74" text-anchor="middle" font-size="14" font-weight="800" fill="#fca5a5">Hdd1:</text>
+<text x="326" y="94" text-anchor="middle" font-size="11" fill="#fca5a5">aquí no funciona</text>
+</g>
+</svg>
+<figcaption>El plugin y el <code>launch.ini</code> que lo carga, en la misma memoria USB.</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="xbox">
+<div class="cabeza"><span class="punto" style="color:#22c55e;background:#22c55e"></span><h2>Xbox clásico</h2></div>
+<div class="req"><span class="ok">Sin modificar</span><span class="mod">Cable que armas tú</span><span>Modo verde</span></div>
+<div class="consola">
+<div>
+<p class="lead" style="font-size:16px">El Xbox original no tiene puertos USB normales: su puerto de control es propio. Necesitas un cable que va de ese puerto al USB del ESP32. Los 5 V salen de la consola y alcanzan para la placa.</p>
+<ol class="lista-pasos">
+<li>Consigue la mitad <b>"de consola"</b> de un cable de control original: el enchufe grande con la marca XBOX y 5 hilos de colores con malla.</li>
+<li>Suéldala a un cable USB con conector para el puerto <b>USB</b> del ESP32, <b>color con color</b>, según la tabla.</li>
+<li>Elige <b>Xbox clásico</b> en el cliente (LED <b>verde</b>) y conecta la placa al puerto de control del Xbox.</li>
+<li>Abre <b>Solo control</b> o <b>Streaming</b> en el cliente.</li>
+</ol>
+<table class="hilos">
+<tr><th>Hilo del Xbox</th><th>Al cable USB</th></tr>
+<tr><td><i style="background:#ef4444"></i>Rojo (+5 V)</td><td>Rojo (+5 V)</td></tr>
+<tr><td><i style="background:#111"></i>Negro (tierra)</td><td>Negro / tierra</td></tr>
+<tr><td><i style="background:#f8fafc"></i>Blanco (D−)</td><td>Blanco (D−)</td></tr>
+<tr><td><i style="background:#22c55e"></i>Verde (D+)</td><td>Verde (D+)</td></tr>
+<tr><td><i style="background:#facc15"></i>Amarillo y malla</td><td>Sin conectar (aíslalos)</td></tr>
+</table>
+<div class="aviso"><b>Los datos van por color, sin cruzar.</b> Hay guías que los dan invertidos y así la consola nunca ve el control. Antes de soldar, mide: con la consola prendida, rojo contra negro debe dar unos 5 V. Para medir usa un cable USB-A a USB-C de 4 hilos (uno USB-C a USB-C no entrega 5 V sin algo del otro lado).</div>
+</div>
+<figure class="ilustracion">
+<svg viewBox="0 0 420 300" role="img" aria-label="Cable del Xbox clásico: rojo con rojo, negro con negro, blanco con blanco, verde con verde, amarillo sin conectar">
+<rect x="14" y="88" width="104" height="124" rx="16" fill="#1f2937" stroke="#4b5563" stroke-width="2"/>
+<text x="66" y="142" text-anchor="middle" font-family="Segoe UI,Arial" font-size="15" font-weight="900" fill="#22c55e" letter-spacing="1">XBOX</text>
+<text x="66" y="162" text-anchor="middle" font-family="Segoe UI,Arial" font-size="10" fill="#9ca3af">enchufe de consola</text>
+<rect x="302" y="112" width="104" height="76" rx="12" fill="#14325f" stroke="#2f4a7a" stroke-width="2"/>
+<text x="354" y="146" text-anchor="middle" font-family="Segoe UI,Arial" font-size="13" font-weight="700" fill="#fff">USB</text>
+<text x="354" y="164" text-anchor="middle" font-family="Segoe UI,Arial" font-size="10" fill="#8ea3c4">al ESP32-S3</text>
+<g fill="none" stroke-width="5" stroke-linecap="round">
+<path d="M118 110 C200 110 220 128 302 128" stroke="#ef4444"/>
+<path d="M118 135 C200 135 220 142 302 142" stroke="#64748b"/>
+<path d="M118 160 C200 160 220 156 302 156" stroke="#f8fafc"/>
+<path d="M118 185 C200 185 220 170 302 170" stroke="#22c55e"/>
+<path d="M118 210 C160 210 170 240 196 252" stroke="#facc15"/>
+</g>
+<circle cx="200" cy="254" r="9" fill="#0b1426" stroke="#facc15" stroke-width="3"/>
+<path d="M194 248l12 12M206 248l-12 12" stroke="#facc15" stroke-width="2.5" stroke-linecap="round"/>
+<text x="220" y="259" font-family="Segoe UI,Arial" font-size="12" fill="#fde68a">amarillo + malla: sin conectar</text>
+<g font-family="Segoe UI,Arial" font-size="11" fill="#dbe4f3">
+<text x="126" y="103">+5 V</text><text x="126" y="128">tierra</text><text x="126" y="153">D−</text><text x="126" y="178">D+</text>
+</g>
+</svg>
+<figcaption>Rojo, negro, blanco y verde van con su mismo color; el amarillo y la malla no se conectan.</figcaption>
+</figure>
+</div>
+<details><summary>Cómo queda mapeado el control</summary><p>A, B, X y Y van directos; <b>L1 = White</b> y <b>R1 = Black</b>; L2 y R2 son los gatillos analógicos; SELECT es Back. La consola lo ve como un <i>Xbox Controller S</i>. La vibración no se reenvía.</p></details>
+</section>
+
+<section id="otras">
+<div class="kicker">Sin ESP32</div>
+<h2>PS4, PS5 y Xbox One</h2>
+<p class="lead">Estas no usan el ESP32 ni el servidor: el cliente abre apps que hablan directo con la consola. Por ahora, desde la Steam Deck.</p>
+<div class="apps">
+<div class="tarjeta"><h3>PS4 / PS5 · chiaki-ng</h3><p>Cliente libre del Remote Play de Sony. Descarga <code>chiaki-ng.AppImage</code> de <a href="https://github.com/streetpea/chiaki-ng/releases">su página</a> y déjalo como <code>~/RemotePlay/apps/chiaki-ng.AppImage</code>, con permiso de ejecución. La primera vez registras la consola con su PIN, como en el Remote Play oficial.</p></div>
+<div class="tarjeta"><h3>Xbox One / Series · xbPlay</h3><p>App de pago de <a href="https://store.steampowered.com/app/2693120/">Steam</a>. Si la tienes instalada, el cliente la encuentra solo y la abre desde <b style="color:#fff">Streaming</b>.</p></div>
+</div>
+<p class="nota">Si una app no está instalada, su mosaico se ve apagado y dice “No está instalado”.</p>
+</section>
+
+<div class="final">
+<h2>¡Listo para jugar!</h2>
+<p class="lead" style="margin:0 auto">¿Todavía no instalas algo? Regresa a la guía.</p>
+<div class="cta"><a class="btn main" href="../instalar/">Guía de instalación</a><a class="btn ghost" href="../">Remote Play</a></div>
+</div>
+
+<footer>
+<div class="fila"><div><a href="../../">ProjectsConsoles</a><a href="../">Remote Play</a><a href="../instalar/">Instalar</a></div><div>© 2026 ProjectsConsoles</div></div>
+<p class="legal">PlayStation, Xbox, Steam Deck y ROG Ally son marcas de sus respectivos dueños. Este proyecto no está afiliado ni respaldado por Sony, Microsoft, Valve ni ASUS. Modificar una consola puede anular su garantía.</p>
+</footer>
+</div>
+</body>
+</html>
