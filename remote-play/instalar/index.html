@@ -21,6 +21,11 @@
 .necesitas svg{color:var(--accent);margin-bottom:8px}
 .necesitas h3{font-size:16px}
 .necesitas p{font-size:14px}
+.necesitas .tarjeta{display:flex;flex-direction:column;align-items:center}
+.comprar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:auto;padding-top:12px}
+.comprar a{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;color:#07101f;background:linear-gradient(135deg,var(--accent),var(--mint))}
+.comprar a.sec{color:#fff;background:none;border:1px solid var(--line)}
+.comprar a.sec:hover{border-color:var(--accent)}
 .paso{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:30px}
 .paso>*{min-width:0}
 .lista-pasos code{overflow-wrap:anywhere}
@@ -88,9 +93,9 @@
 <h2>Lo que necesitas</h2>
 <div class="necesitas">
 <div class="tarjeta"><svg width="46" height="46" viewBox="0 0 48 48"><use href="#i-consola"/></svg><h3>Tu consola</h3><p>PS3, PS2, Xbox 360 o Xbox clásico</p></div>
-<div class="tarjeta"><svg width="46" height="46" viewBox="0 0 48 48"><use href="#i-capturadora"/></svg><h3>Capturadora</h3><p>HDMI a USB, conectada a la PC</p></div>
+<div class="tarjeta"><svg width="46" height="46" viewBox="0 0 48 48"><use href="#i-capturadora"/></svg><h3>Capturadora</h3><p>HDMI a USB, conectada a la PC</p><div class="comprar"><a href="https://a.co/d/07wIVfpl" target="_blank" rel="noopener sponsored">Comprar</a></div></div>
 <div class="tarjeta"><svg width="46" height="46" viewBox="0 0 48 48"><use href="#i-pc"/></svg><h3>PC con Windows</h3><p>Con tarjeta NVIDIA, en la misma red</p></div>
-<div class="tarjeta"><svg width="46" height="46" viewBox="0 0 48 48"><use href="#i-esp32"/></svg><h3>ESP32-S3</h3><p>Una placa con puerto USB nativo</p></div>
+<div class="tarjeta"><svg width="46" height="46" viewBox="0 0 48 48"><use href="#i-esp32"/></svg><h3>ESP32-S3</h3><p>Una placa con puerto USB nativo</p><div class="comprar"><a href="https://meli.la/19qw7zW" target="_blank" rel="noopener sponsored">Placa</a><a class="sec" href="https://a.aliexpress.com/_mPt9U0b" target="_blank" rel="noopener sponsored">Case</a></div></div>
 <div class="tarjeta"><svg width="46" height="46" viewBox="0 0 48 48"><use href="#i-wifi"/></svg><h3>Wi-Fi 2.4 GHz</h3><p>El ESP32 no se conecta a redes de 5 GHz</p></div>
 </div>
 </section>
