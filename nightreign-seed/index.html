@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nightreign Seed · El seed de tu expedición en la Steam Deck</title>
+<meta name="description" content="Plugin de Decky que reconoce el seed de Elden Ring Nightreign con una captura del mapa y muestra el Nightlord, los jefes de la Noche 1 y 2 y los del castillo.">
+<meta property="og:title" content="Nightreign Seed · El seed de tu expedición en la Steam Deck">
+<meta property="og:description" content="Abre el mapa, pulsa STEAM + R1 y ve el Nightlord, los jefes de cada noche y los del castillo.">
+<meta property="og:image" content="https://projectsconsoles.github.io/img/nightreign-seed/banner.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d1a33">
+<link rel="stylesheet" href="../css/proyecto.css?v=2">
+</head>
+<body>
+<div class="wrap">
+<nav>
+<a class="brand" href="./">Nightreign Seed</a>
+<div class="links"><a href="#como">Cómo funciona</a><a href="#instalar">Instalar</a><a href="#requisitos">Qué se necesita</a></div>
+<a class="volver" href="../">← Todos los proyectos</a>
+</nav>
+
+<header class="hero">
+<div>
+<h1>El seed de tu expedición, <span>con una captura</span></h1>
+<p>Un plugin de Decky para Elden Ring Nightreign: abres el mapa, pulsas STEAM + R1 y en un segundo ves el Nightlord, los jefes de la Noche 1 y la Noche 2 y los del castillo.</p>
+<div class="cta">
+<a class="btn main" href="#instalar">Instalar</a>
+</div>
+</div>
+<div class="pantalla"><img src="../img/nightreign-seed/banner.png" alt="Logo de Nightreign Seed"></div>
+</header>
+
+<section id="como">
+<div class="kicker">Cómo funciona</div>
+<h2>Solo mira la pantalla</h2>
+<p class="lead">El plugin lee la captura que guarda Steam. No toca la memoria del juego, no inyecta nada y no cambia archivos del juego.</p>
+<div class="grid3">
+<div class="tarjeta"><div class="n">1</div><h3>Abre el mapa</h3><p>Al empezar la expedición, abre el <b>mapa completo</b>: ahí se ve el patrón de la partida.</p></div>
+<div class="tarjeta"><div class="n">2</div><h3>STEAM + R1</h3><p>Steam guarda la captura y el plugin la analiza sola: tipo de mapa, Nightlord e íconos de los puntos de interés.</p></div>
+<div class="tarjeta"><div class="n">3</div><h3>Ve el resultado</h3><p>Aparece un aviso con el seed. En el panel quedan el Nightlord, el castillo, la Noche 1 y la Noche 2.</p></div>
+</div>
+</section>
+
+<section>
+<div class="kicker">Funciones</div>
+<h2>Lo que te dice</h2>
+<div class="grid3">
+<div class="tarjeta"><h3>520 seeds</h3><p>Juego base y DLC, con los terrenos especiales: Cima de la montaña, Cráter, Bosque podrido, Noklateo y Gran Oquedad.</p></div>
+<div class="tarjeta"><h3>Nightlord oculto</h3><p>Si el retrato del Nightlord no se ve, el seed se deduce solo por los puntos del mapa. Si hay empate, puedes ver cada candidato.</p></div>
+<div class="tarjeta"><h3>Se ajusta a la Deck</h3><p>En la primera captura ubica el mapa dentro de la pantalla 16:10 y recuerda esa posición.</p></div>
+</div>
+</section>
+
+<section id="instalar">
+<div class="kicker">Instalar</div>
+<h2>Tres pasos desde la Steam Deck</h2>
+<p class="lead">Nightreign Seed está en <b>beta</b>. Para actualizar, repite los mismos pasos con el mismo enlace.</p>
+<div class="grid3">
+<div class="tarjeta"><div class="n">1</div><h3>Modo desarrollador</h3><p>Abre el menú <b>···</b> → <b>Decky</b> → <b>Ajustes</b> y activa <b>Modo desarrollador</b>.</p></div>
+<div class="tarjeta"><div class="n">2</div><h3>Instalar desde URL</h3><p>En <b>Desarrollador</b>, elige <b>Instalar plugin desde URL</b> y pega este enlace:</p>
+<div class="codigo"><code id="url">https://github.com/ProjectsConsoles/Descargas/releases/download/nightreign-seed/Nightreign-Seed.zip</code><button type="button" onclick="copiar(this)">Copiar</button></div></div>
+<div class="tarjeta"><div class="n">3</div><h3>Espera la primera carga</h3><p>La primera vez descarga el reconocedor (unos 350 MB, con internet). El panel dice <b>Listo</b> cuando termina.</p></div>
+</div>
+</section>
+
+<section id="requisitos">
+<div class="kicker">Qué se necesita</div>
+<h2>Requisitos</h2>
+<ul class="lista">
+<li><b>Decky Loader</b> en la Steam Deck.</li>
+<li><b>Elden Ring Nightreign</b> en Steam (también funciona con el DLC).</li>
+<li>Internet la primera vez, para instalar el reconocedor.</li>
+</ul>
+</section>
+
+<div class="final">
+<h2>Sabe a qué te enfrentas desde el primer minuto</h2>
+<p class="lead" style="margin:0 auto">Gratis y de código abierto (licencia AGPL-3.0). El código va dentro del .zip.</p>
+<div class="cta"><a class="btn main" href="https://github.com/ProjectsConsoles/Descargas/releases/download/nightreign-seed/Nightreign-Seed.zip" download>Descargar la última versión</a></div>
+</div>
+
+<footer>
+<div class="fila"><div><a href="../">ProjectsConsoles</a></div><div>© 2026 ProjectsConsoles</div></div>
+<p class="legal">Elden Ring y Nightreign son marcas de FromSoftware y Bandai Namco. Este proyecto de fans no está afiliado ni respaldado por ellos. El reconocimiento y los datos de los seeds vienen de nightreign-overlay-helper (NeuraXmy) y NightreignSeedReader (Noturninhox), ambos AGPL-3.0, con datos de la comunidad (thefifthmatt y otros).</p>
+</footer>
+</div>
+<script>
+function copiar(b){navigator.clipboard.writeText(document.getElementById('url').textContent).then(function(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar'},1600)})}
+</script>
+</body>
+</html>
