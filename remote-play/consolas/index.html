@@ -44,6 +44,7 @@ pre{background:#0b1426;border:1px solid var(--line);border-radius:12px;padding:1
 .modo b{color:#fff;display:block}
 .modo small{color:var(--muted)}
 @keyframes brillo{50%{opacity:.45}}
+.boton-paso{}
 .hilos{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
 .hilos td,.hilos th{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left}
 .hilos th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.8px}
@@ -228,49 +229,41 @@ plugin2 = Usb:\hiddriver.xex</pre></li>
 
 <section id="xbox">
 <div class="cabeza"><span class="punto" style="color:#22c55e;background:#22c55e"></span><h2>Xbox clásico</h2></div>
-<div class="req"><span class="ok">Sin modificar</span><span class="mod">Cable que armas tú</span><span>Modo verde</span></div>
+<div class="req"><span class="ok">Sin modificar</span><span class="mod">Adaptador Xbox a USB</span><span>Modo verde</span></div>
 <div class="consola">
 <div>
-<p class="lead" style="font-size:16px">El Xbox original no tiene puertos USB normales: su puerto de control es propio. Necesitas un cable que va de ese puerto al USB del ESP32. Los 5 V salen de la consola y alcanzan para la placa.</p>
+<p class="lead" style="font-size:16px">El Xbox original no tiene puertos USB normales: su puerto de control es propio. Necesitas un adaptador de ese puerto a USB para conectar el ESP32. La consola le da la energía a la placa.</p>
 <ol class="lista-pasos">
-<li>Consigue la mitad <b>"de consola"</b> de un cable de control original: el enchufe grande con la marca XBOX y 5 hilos de colores con malla.</li>
-<li>Suéldala a un cable USB con conector para el puerto <b>USB</b> del ESP32, <b>color con color</b>, según la tabla.</li>
-<li>Elige <b>Xbox clásico</b> en el cliente (LED <b>verde</b>) y conecta la placa al puerto de control del Xbox.</li>
+<li><b>Compra el adaptador</b> de puerto de control de Xbox a USB. Tiene que <b>pasar datos</b>, no solo carga.</li>
+<li>Conecta el adaptador a un puerto de control del Xbox y el ESP32 al adaptador con un cable USB <b>de datos</b>.</li>
+<li>Elige <b>Xbox clásico</b> en el cliente (LED <b>verde</b>).</li>
 <li>Abre <b>Solo control</b> o <b>Streaming</b> en el cliente.</li>
 </ol>
-<table class="hilos">
-<tr><th>Hilo del Xbox</th><th>Al cable USB</th></tr>
-<tr><td><i style="background:#ef4444"></i>Rojo (+5 V)</td><td>Rojo (+5 V)</td></tr>
-<tr><td><i style="background:#111"></i>Negro (tierra)</td><td>Negro / tierra</td></tr>
-<tr><td><i style="background:#f8fafc"></i>Blanco (D−)</td><td>Blanco (D−)</td></tr>
-<tr><td><i style="background:#22c55e"></i>Verde (D+)</td><td>Verde (D+)</td></tr>
-<tr><td><i style="background:#facc15"></i>Amarillo y malla</td><td>Sin conectar (aíslalos)</td></tr>
-</table>
-<div class="aviso"><b>Los datos van por color, sin cruzar.</b> Hay guías que los dan invertidos y así la consola nunca ve el control. Antes de soldar, mide: con la consola prendida, rojo contra negro debe dar unos 5 V. Para medir usa un cable USB-A a USB-C de 4 hilos (uno USB-C a USB-C no entrega 5 V sin algo del otro lado).</div>
+<div class="boton-paso" style="margin-top:22px"><a class="btn main" href="https://meli.la/1WfbqYn" target="_blank" rel="noopener sponsored">Comprar el adaptador</a></div>
+<div class="aviso"><b>Que pase datos:</b> armar el cable a mano no funcionó, y muchos adaptadores y cables USB solo sirven para cargar. Con uno así la consola nunca ve el control. Compra el de arriba para ir a la segura.</div>
 </div>
 <figure class="ilustracion">
-<svg viewBox="0 0 420 300" role="img" aria-label="Cable del Xbox clásico: rojo con rojo, negro con negro, blanco con blanco, verde con verde, amarillo sin conectar">
-<rect x="14" y="88" width="104" height="124" rx="16" fill="#1f2937" stroke="#4b5563" stroke-width="2"/>
-<text x="66" y="142" text-anchor="middle" font-family="Segoe UI,Arial" font-size="15" font-weight="900" fill="#22c55e" letter-spacing="1">XBOX</text>
-<text x="66" y="162" text-anchor="middle" font-family="Segoe UI,Arial" font-size="10" fill="#9ca3af">enchufe de consola</text>
-<rect x="302" y="112" width="104" height="76" rx="12" fill="#14325f" stroke="#2f4a7a" stroke-width="2"/>
-<text x="354" y="146" text-anchor="middle" font-family="Segoe UI,Arial" font-size="13" font-weight="700" fill="#fff">USB</text>
-<text x="354" y="164" text-anchor="middle" font-family="Segoe UI,Arial" font-size="10" fill="#8ea3c4">al ESP32-S3</text>
-<g fill="none" stroke-width="5" stroke-linecap="round">
-<path d="M118 110 C200 110 220 128 302 128" stroke="#ef4444"/>
-<path d="M118 135 C200 135 220 142 302 142" stroke="#64748b"/>
-<path d="M118 160 C200 160 220 156 302 156" stroke="#f8fafc"/>
-<path d="M118 185 C200 185 220 170 302 170" stroke="#22c55e"/>
-<path d="M118 210 C160 210 170 240 196 252" stroke="#facc15"/>
-</g>
-<circle cx="200" cy="254" r="9" fill="#0b1426" stroke="#facc15" stroke-width="3"/>
-<path d="M194 248l12 12M206 248l-12 12" stroke="#facc15" stroke-width="2.5" stroke-linecap="round"/>
-<text x="220" y="259" font-family="Segoe UI,Arial" font-size="12" fill="#fde68a">amarillo + malla: sin conectar</text>
-<g font-family="Segoe UI,Arial" font-size="11" fill="#dbe4f3">
-<text x="126" y="103">+5 V</text><text x="126" y="128">tierra</text><text x="126" y="153">D−</text><text x="126" y="178">D+</text>
+<svg viewBox="0 0 420 230" role="img" aria-label="Puerto de control del Xbox, adaptador a USB, cable de datos y ESP32">
+<defs><linearGradient id="a2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>
+<rect x="10" y="60" width="110" height="110" rx="18" fill="#1f2937" stroke="#4b5563" stroke-width="2"/>
+<text x="65" y="104" text-anchor="middle" font-family="Segoe UI,Arial" font-size="16" font-weight="900" fill="#22c55e" letter-spacing="1">XBOX</text>
+<rect x="40" y="118" width="50" height="22" rx="5" fill="#0b1426" stroke="#22c55e" stroke-width="2"/>
+<text x="65" y="160" text-anchor="middle" font-family="Segoe UI,Arial" font-size="10" fill="#9ca3af">puerto de control</text>
+<path d="M90 129h40" stroke="#22c55e" stroke-width="5" stroke-linecap="round"/>
+<rect x="130" y="108" width="86" height="42" rx="10" fill="#13234a" stroke="#22c55e" stroke-width="2"/>
+<text x="173" y="126" text-anchor="middle" font-family="Segoe UI,Arial" font-size="11" font-weight="800" fill="#fff">Adaptador</text>
+<text x="173" y="141" text-anchor="middle" font-family="Segoe UI,Arial" font-size="10" fill="#8ea3c4">Xbox → USB</text>
+<path d="M216 129c40 0 46 -30 86 -30" fill="none" stroke="url(#a2)" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 6"><animate attributeName="stroke-dashoffset" values="32;0" dur="1s" repeatCount="indefinite"/></path>
+<text x="258" y="146" text-anchor="middle" font-family="Segoe UI,Arial" font-size="11" fill="#38bdf8" font-weight="700">cable de datos</text>
+<rect x="302" y="68" width="104" height="62" rx="10" fill="#14325f" stroke="#2f4a7a" stroke-width="2"/>
+<text x="354" y="104" text-anchor="middle" font-family="Segoe UI,Arial" font-size="13" font-weight="700" fill="#fff">ESP32-S3</text>
+<circle cx="394" cy="80" r="5" fill="#22c55e"><animate attributeName="opacity" values="1;.4;1" dur="1.6s" repeatCount="indefinite"/></circle>
+<g font-family="Segoe UI,Arial" font-weight="700" font-size="12">
+<rect x="130" y="184" width="200" height="30" rx="15" fill="rgba(52,211,153,.12)" stroke="rgba(52,211,153,.5)"/>
+<text x="230" y="204" text-anchor="middle" fill="#34d399">datos ✓   solo carga ✗</text>
 </g>
 </svg>
-<figcaption>Rojo, negro, blanco y verde van con su mismo color; el amarillo y la malla no se conectan.</figcaption>
+<figcaption>El adaptador va al puerto de control; el ESP32 se conecta a él por USB.</figcaption>
 </figure>
 </div>
 <details><summary>Cómo queda mapeado el control</summary><p>A, B, X y Y van directos; <b>L1 = White</b> y <b>R1 = Black</b>; L2 y R2 son los gatillos analógicos; SELECT es Back. La consola lo ve como un <i>Xbox Controller S</i>. La vibración no se reenvía.</p></details>
