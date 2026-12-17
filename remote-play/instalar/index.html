@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instalar Remote Play · Paso a paso</title>
+<meta name="description" content="Cómo cargar el firmware del ESP32, instalar el servidor en Windows y el cliente en Windows, Steam Deck o Android.">
+<meta property="og:title" content="Instalar Remote Play · Paso a paso">
+<meta property="og:description" content="Firmware del ESP32, servidor y cliente: todo con instaladores, sin compilar nada a mano.">
+<meta property="og:image" content="https://projectsconsoles.github.io/img/remote-play/banner.jpg">
+<meta name="theme-color" content="#0d1a33">
+<link rel="icon" href="../../img/remote-play/icono.png">
+<link rel="stylesheet" href="../../css/proyecto.css?v=2">
+<style>
+.pasos-nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.pasos-nav a{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 16px 8px 8px;color:#fff;font-weight:600}
+.pasos-nav a:hover{border-color:var(--accent)}
+.pasos-nav b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#07101f;background:linear-gradient(135deg,var(--accent),var(--mint));font-size:14px}
+.necesitas{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:26px}
+.necesitas .tarjeta{padding:18px;text-align:center}
+.necesitas svg{color:var(--accent);margin-bottom:8px}
+.necesitas h3{font-size:16px}
+.necesitas p{font-size:14px}
+.paso{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:30px}
+.paso>*{min-width:0}
+.lista-pasos code{overflow-wrap:anywhere}
+.lista-pasos{list-style:none;counter-reset:p;display:flex;flex-direction:column;gap:14px}
+.lista-pasos li{counter-increment:p;position:relative;padding-left:48px;color:var(--muted)}
+.lista-pasos li b{color:#fff}
+.lista-pasos li:before{content:counter(p);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#07101f;background:linear-gradient(135deg,var(--accent),var(--mint))}
+.lista-pasos code,.tarjeta code,.preguntas code{background:#0b1426;border:1px solid var(--line);border-radius:7px;padding:1px 7px;color:#fff;font-size:.92em}
+.ilustracion{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px}
+.ilustracion svg{width:100%;height:auto;display:block}
+.ilustracion figcaption{color:var(--muted);font-size:14px;margin-top:12px;text-align:center}
+.leds{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;justify-content:center}
+.led{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
+.led i{width:12px;height:12px;border-radius:50%;box-shadow:0 0 10px currentColor}
+.boton-paso{margin-top:22px}
+.aviso{border-left:3px solid var(--gold);background:rgba(250,204,21,.07);border-radius:0 14px 14px 0;padding:12px 16px;color:var(--txt);font-size:15px;margin-top:18px}
+.aviso b{color:var(--gold)}
+.pestanas{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px;border-bottom:1px solid var(--line)}
+.pestanas button{font:inherit;font-weight:700;color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:12px 18px;cursor:pointer;display:flex;align-items:center;gap:9px}
+.pestanas button:hover{color:#fff}
+.pestanas button[aria-selected=true]{color:#fff;border-bottom-color:var(--accent)}
+.panel-so{display:none}
+.panel-so.activo{display:grid}
+.preguntas{display:flex;flex-direction:column;gap:12px;margin-top:26px}
+.preguntas details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+.preguntas summary{color:#fff;font-weight:700;cursor:pointer}
+.preguntas details p{color:var(--muted);margin-top:10px}
+.pantalla.chica{max-width:520px}
+@media (max-width:860px){
+ .necesitas{grid-template-columns:1fr 1fr}
+ .paso{grid-template-columns:minmax(0,1fr);gap:24px}
+ .pestanas button{padding:10px 12px}
+ .pasos-nav{justify-content:center}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" id="i-consola" viewBox="0 0 48 48"><rect x="5" y="15" width="38" height="18" rx="4"/><path d="M11 24h15"/><path d="M9 33l-1 4M39 33l1 4"/><circle fill="currentColor" stroke="none" cx="36" cy="24" r="2.2"/><path d="M31 20v8"/></symbol>
+<symbol fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" id="i-capturadora" viewBox="0 0 48 48"><rect x="7" y="13" width="26" height="22" rx="4"/><path d="M13 20h14l-2 4H15z"/><circle fill="currentColor" stroke="none" cx="13" cy="30" r="1.6"/><path d="M33 24h5a3 3 0 0 1 3 3v9"/><rect x="38" y="36" width="6" height="5" rx="1"/></symbol>
+<symbol fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" id="i-pc" viewBox="0 0 48 48"><rect x="5" y="7" width="38" height="26" rx="3"/><path d="M24 33v7M16 41h16"/><path d="M20 15l10 5-10 5z"/></symbol>
+<symbol fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" id="i-handheld" viewBox="0 0 48 48"><path d="M10 14h28a8 8 0 0 1 8 8v4a8 8 0 0 1-8 8H10a8 8 0 0 1-8-8v-4a8 8 0 0 1 8-8z"/><rect x="15" y="18" width="18" height="12" rx="1.5"/><path d="M6.5 24h5M9 21.5v5"/><circle fill="currentColor" stroke="none" cx="39" cy="21.5" r="1.5"/><circle fill="currentColor" stroke="none" cx="41.5" cy="25.5" r="1.5"/><circle fill="currentColor" stroke="none" cx="36.5" cy="25.5" r="1.5"/></symbol>
+<symbol fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" id="i-esp32" viewBox="0 0 48 48"><rect x="13" y="13" width="22" height="22" rx="3"/><rect x="19" y="19" width="10" height="10" rx="1.5"/><path d="M18 13V7M24 13V7M30 13V7M18 41v-6M24 41v-6M30 41v-6M13 18H7M13 24H7M13 30H7M41 18h-6M41 24h-6M41 30h-6"/></symbol>
+<symbol fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" id="i-wifi" viewBox="0 0 48 48"><path d="M6 19a26 26 0 0 1 36 0"/><path d="M12 26a17 17 0 0 1 24 0"/><path d="M18 33a8 8 0 0 1 12 0"/><circle fill="currentColor" stroke="none" cx="24" cy="39" r="2.4"/></symbol>
+<symbol fill="currentColor" id="i-windows" viewBox="0 0 24 24"><path d="M3 5.5l7.5-1v7H3zM11.5 4.4L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></symbol>
+<symbol fill="none" stroke="currentColor" stroke-width="2.2" id="i-deck" viewBox="0 0 24 24"><circle cx="14" cy="12" r="6"/><circle cx="14" cy="12" r="2.2" fill="currentColor"/><path d="M9 6.5A8 8 0 0 0 9 17.5" stroke-linecap="round"/></symbol>
+<symbol fill="currentColor" id="i-android" viewBox="0 0 24 24"><path d="M6 9h12v8a1.5 1.5 0 0 1-1.5 1.5H16V21a1 1 0 0 1-2 0v-2.5h-4V21a1 1 0 0 1-2 0v-2.5h-.5A1.5 1.5 0 0 1 6 17zM4 9.5a1 1 0 0 1 2 0V15a1 1 0 0 1-2 0zM18 9.5a1 1 0 0 1 2 0V15a1 1 0 0 1-2 0zM7.6 4.3l-1-1.6.8-.5 1 1.6A7 7 0 0 1 12 3a7 7 0 0 1 3.6.8l1-1.6.8.5-1 1.6A5.6 5.6 0 0 1 18 8H6a5.6 5.6 0 0 1 1.6-3.7zM9.5 6a.7.7 0 1 0 0-1.4.7.7 0 0 0 0 1.4zm5 0a.7.7 0 1 0 0-1.4.7.7 0 0 0 0 1.4z"/></symbol>
+</svg>
+<div class="wrap">
+<nav>
+<a class="brand" href="../"><img src="../../img/remote-play/icono.png" alt="">Remote Play</a>
+<div class="links"><a href="#necesitas">Lo que necesitas</a><a href="#firmware">Firmware</a><a href="#servidor">Servidor</a><a href="#cliente">Cliente</a></div>
+<a class="volver" href="../">← Volver a Remote Play</a>
+</nav>
+
+<header style="padding:30px 0 10px">
+<div class="kicker">Guía de instalación</div>
+<h1 style="font-size:52px;line-height:1.05;letter-spacing:-1.3px;color:#fff;font-weight:800;margin-top:10px">Arma tu Remote Play <span style="background:linear-gradient(90deg,var(--accent),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent">en 4 pasos</span></h1>
+<p class="lead" style="margin-top:16px">Todo se instala con programas listos: no tienes que compilar nada a mano. Necesitas una PC con Windows para el firmware y el servidor; el cliente puede ser Windows, Steam Deck o Android.</p>
+<div class="pasos-nav"><a href="#firmware"><b>1</b>Firmware del ESP32</a><a href="#servidor"><b>2</b>Servidor en Windows</a><a href="#cliente"><b>3</b>Cliente</a><a href="#conectar"><b>4</b>Conectar todo</a></div>
+</header>
+
+<section id="necesitas">
+<div class="kicker">Antes de empezar</div>
+<h2>Lo que necesitas</h2>
+<div class="necesitas">
+<div class="tarjeta"><svg width="46" height="46" viewBox="0 0 48 48"><use href="#i-consola"/></svg><h3>Tu consola</h3><p>PS3, PS2, Xbox 360 o Xbox clásico</p></div>
+<div class="tarjeta"><svg width="46" height="46" viewBox="0 0 48 48"><use href="#i-capturadora"/></svg><h3>Capturadora</h3><p>HDMI a USB, conectada a la PC</p></div>
+<div class="tarjeta"><svg width="46" height="46" viewBox="0 0 48 48"><use href="#i-pc"/></svg><h3>PC con Windows</h3><p>Con tarjeta NVIDIA, en la misma red</p></div>
+<div class="tarjeta"><svg width="46" height="46" viewBox="0 0 48 48"><use href="#i-esp32"/></svg><h3>ESP32-S3</h3><p>Una placa con puerto USB nativo</p></div>
+<div class="tarjeta"><svg width="46" height="46" viewBox="0 0 48 48"><use href="#i-wifi"/></svg><h3>Wi-Fi 2.4 GHz</h3><p>El ESP32 no se conecta a redes de 5 GHz</p></div>
+</div>
+</section>
+
+<section id="firmware">
+<div class="kicker">Paso 1 · En la PC con Windows</div>
+<h2>Carga el firmware al ESP32</h2>
+<p class="lead">El cargador baja lo que necesita, arma el firmware con tu Wi-Fi y lo mete al ESP32. Solo lo haces una vez.</p>
+<div class="paso">
+<div>
+<ol class="lista-pasos">
+<li><b>Descarga y abre</b> <code>CargadorESP32.exe</code>. Si Windows muestra “Windows protegió tu PC”, toca <b>Más información → Ejecutar de todas formas</b>.</li>
+<li><b>Elige tu red Wi-Fi</b> de la lista (solo aparecen las de 2.4 GHz) y escribe su <b>contraseña</b>. No se guarda en la PC: solo va dentro del ESP32.</li>
+<li><b>Elige la consola</b> con la que va a arrancar. Después se cambia desde el cliente o con el botón BOOT.</li>
+<li><b>Conecta el ESP32</b> a la PC por el puerto <b>USB</b> (el nativo) y ponlo en modo de carga: <b>mantén BOOT, presiona y suelta RESET, suelta BOOT</b>.</li>
+<li>Toca <b>Cargar</b>. La primera vez descarga unos 700 MB de herramientas y tarda varios minutos; las siguientes, un par de minutos.</li>
+<li>Al terminar presiona <b>RESET</b> y conecta el ESP32 a la consola: el LED toma el color de la consola.</li>
+</ol>
+<div class="boton-paso"><a class="btn main" href="https://github.com/ProjectsConsoles/Descargas/releases/download/cargador/CargadorESP32.exe" download>Descargar el cargador</a></div>
+</div>
+<figure class="ilustracion">
+<svg viewBox="0 0 420 300" role="img" aria-label="Placa ESP32-S3 con los botones BOOT y RESET y dos puertos USB: USB nativo y COM">
+<defs><linearGradient id="pcb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14325f"/><stop offset="1" stop-color="#0b1d3a"/></linearGradient>
+<linearGradient id="acento" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>
+<rect x="60" y="40" width="300" height="190" rx="14" fill="url(#pcb)" stroke="#2f4a7a" stroke-width="2"/>
+<g fill="#c9a227">
+<circle cx="80" cy="58" r="4"/><circle cx="100" cy="58" r="4"/><circle cx="120" cy="58" r="4"/><circle cx="140" cy="58" r="4"/><circle cx="160" cy="58" r="4"/><circle cx="180" cy="58" r="4"/><circle cx="200" cy="58" r="4"/><circle cx="220" cy="58" r="4"/><circle cx="240" cy="58" r="4"/><circle cx="260" cy="58" r="4"/><circle cx="280" cy="58" r="4"/><circle cx="300" cy="58" r="4"/><circle cx="320" cy="58" r="4"/><circle cx="340" cy="58" r="4"/>
+<circle cx="80" cy="212" r="4"/><circle cx="100" cy="212" r="4"/><circle cx="120" cy="212" r="4"/><circle cx="140" cy="212" r="4"/><circle cx="160" cy="212" r="4"/><circle cx="180" cy="212" r="4"/><circle cx="200" cy="212" r="4"/><circle cx="220" cy="212" r="4"/><circle cx="240" cy="212" r="4"/><circle cx="260" cy="212" r="4"/><circle cx="280" cy="212" r="4"/><circle cx="300" cy="212" r="4"/><circle cx="320" cy="212" r="4"/><circle cx="340" cy="212" r="4"/>
+</g>
+<rect x="200" y="82" width="130" height="106" rx="6" fill="#c7ccd6" stroke="#8d95a5" stroke-width="2"/>
+<rect x="212" y="94" width="106" height="82" rx="4" fill="#aeb5c2"/>
+<text x="265" y="132" text-anchor="middle" font-family="Segoe UI,Arial" font-size="13" font-weight="700" fill="#38414f">ESP32-S3</text>
+<text x="265" y="150" text-anchor="middle" font-family="Segoe UI,Arial" font-size="10" fill="#4a5363">WROOM-1</text>
+<circle cx="150" cy="104" r="9" fill="#facc15"><animate attributeName="opacity" values="1;.35;1" dur="1.6s" repeatCount="indefinite"/></circle>
+<text x="150" y="88" text-anchor="middle" font-family="Segoe UI,Arial" font-size="11" fill="#dbe4f3">LED</text>
+<rect x="96" y="140" width="34" height="26" rx="5" fill="#1b2433" stroke="url(#acento)" stroke-width="3"/>
+<circle cx="113" cy="153" r="7" fill="#e9eef3"/>
+<text x="113" y="186" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" font-weight="700" fill="#fff">BOOT</text>
+<rect x="146" y="140" width="34" height="26" rx="5" fill="#1b2433" stroke="url(#acento)" stroke-width="3"/>
+<circle cx="163" cy="153" r="7" fill="#e9eef3"/>
+<text x="163" y="186" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" font-weight="700" fill="#fff">RESET</text>
+<rect x="86" y="228" width="58" height="26" rx="5" fill="#9aa3b2" stroke="#6b7486" stroke-width="2"/>
+<rect x="96" y="236" width="38" height="10" rx="3" fill="#3a4250"/>
+<rect x="196" y="228" width="58" height="26" rx="5" fill="#9aa3b2" stroke="#6b7486" stroke-width="2"/>
+<rect x="206" y="236" width="38" height="10" rx="3" fill="#3a4250"/>
+<path d="M115 258v18" stroke="url(#acento)" stroke-width="3" stroke-linecap="round"/>
+<rect x="66" y="276" width="98" height="22" rx="11" fill="url(#acento)"/>
+<text x="115" y="291" text-anchor="middle" font-family="Segoe UI,Arial" font-size="11.5" font-weight="800" fill="#07101f">USB · usa este</text>
+<text x="225" y="275" text-anchor="middle" font-family="Segoe UI,Arial" font-size="11.5" fill="#8ea3c4">COM / UART</text>
+</svg>
+<figcaption><b style="color:#fff">Modo de carga:</b> mantén <b style="color:#fff">BOOT</b>, presiona y suelta <b style="color:#fff">RESET</b>, y luego suelta <b style="color:#fff">BOOT</b>. Usa el puerto USB nativo; si tu placa tiene uno marcado COM o UART, por ese también carga sin este paso.</figcaption>
+<div class="leds"><span class="led" style="color:#facc15"><i style="background:#facc15"></i><span style="color:#fff">PS3</span></span><span class="led" style="color:#3b82f6"><i style="background:#3b82f6"></i><span style="color:#fff">PS2</span></span><span class="led" style="color:#a855f7"><i style="background:#a855f7"></i><span style="color:#fff">Xbox 360</span></span><span class="led" style="color:#22c55e"><i style="background:#22c55e"></i><span style="color:#fff">Xbox clásico</span></span></div>
+</figure>
+</div>
+</section>
+
+<section id="servidor">
+<div class="kicker">Paso 2 · En la PC con Windows</div>
+<h2>Instala el servidor</h2>
+<p class="lead">Es el que captura la consola y te la manda por la red. El instalador descarga solo lo que falta: ffmpeg, Python y el control virtual.</p>
+<div class="paso">
+<div>
+<ol class="lista-pasos">
+<li><b>Conecta la capturadora</b> a la PC por USB y la consola a la capturadora por HDMI.</li>
+<li><b>Descarga y abre</b> <code>RemotePlayServer-Setup.exe</code>.</li>
+<li><b>Elige qué instalar:</b> el servidor de consolas (capturadora + ESP32), el de juegos de esta PC (requiere NVIDIA) o los dos.</li>
+<li>Deja marcadas <b>Arrancar al iniciar Windows</b> y <b>Abrir los puertos en el firewall</b>. Si el servidor no arranca sin permisos, marca <b>Ejecutar como administrador</b>.</li>
+<li>Al terminar se abre <b>Remote Play Server</b>: elige <b>Consolas</b> y la capturadora que detectó (o <b>Automática</b>).</li>
+<li>Anota la <b>IP de esta PC</b>: sale arriba a la derecha de la ventana del servidor (“Esta PC: …”). La vas a poner en el cliente.</li>
+</ol>
+<div class="boton-paso"><a class="btn main" href="https://github.com/ProjectsConsoles/Descargas/releases/download/servidor/RemotePlayServer-Setup.exe" download>Descargar el servidor</a></div>
+</div>
+<div class="pantalla chica"><img src="../../img/remote-play/servidor-ventana.jpg" alt="Ventana del servidor de Remote Play en Windows" loading="lazy"></div>
+</div>
+</section>
+
+<section id="cliente">
+<div class="kicker">Paso 3 · En tu handheld</div>
+<h2>Instala el cliente</h2>
+<p class="lead">Elige tu sistema. Es la app donde ves la consola y desde donde mandas tu control.</p>
+<div class="pestanas" role="tablist">
+<button role="tab" aria-selected="true" data-so="windows"><svg width="18" height="18"><use href="#i-windows"/></svg>Windows / ROG Ally</button>
+<button role="tab" aria-selected="false" data-so="deck"><svg width="18" height="18"><use href="#i-deck"/></svg>Steam Deck</button>
+<button role="tab" aria-selected="false" data-so="android"><svg width="18" height="18"><use href="#i-android"/></svg>Android</button>
+</div>
+
+<div class="paso panel-so activo" id="so-windows">
+<div>
+<ol class="lista-pasos">
+<li><b>Descarga</b> <code>RemotePlay-Windows.zip</code>.</li>
+<li>Clic derecho → <b>Extraer todo</b>, en una carpeta que no vayas a borrar (por ejemplo <code>Documentos\RemotePlay</code>).</li>
+<li>Abre <code>RemotePlay.exe</code>. Si Windows avisa, toca <b>Más información → Ejecutar de todas formas</b>.</li>
+<li>Usa los controles de la Ally o conecta un mando: el cliente lo toma solo.</li>
+</ol>
+<div class="boton-paso"><a class="btn main" href="https://github.com/ProjectsConsoles/Descargas/releases/download/clientes/RemotePlay-Windows.zip" download>Descargar cliente Windows</a></div>
+</div>
+<div class="pantalla chica"><img src="../../img/remote-play/ally-menu-v2.jpg" alt="Menú del cliente en la ROG Ally" loading="lazy"></div>
+</div>
+
+<div class="paso panel-so" id="so-deck">
+<div>
+<ol class="lista-pasos">
+<li>Pasa al <b>Modo Escritorio</b> (botón Steam → Apagar → Cambiar a Escritorio).</li>
+<li><b>Descarga</b> <code>RemotePlay-SteamDeck.zip</code> y descomprímelo.</li>
+<li>Dentro de la carpeta, clic derecho → <b>Abrir Terminal aquí</b> y escribe <code>bash instalar.sh</code>. Si te pide la contraseña de <code>sudo</code>, es para usar la pantalla táctil como mouse en juegos de PC y quitar el ahorro de energía del Wi-Fi; si no tienes contraseña, presiona Enter y se salta.</li>
+<li>Vuelve al <b>Modo Juego</b> y abre <b>Remote Play</b> desde tu biblioteca (en “No es de Steam”).</li>
+</ol>
+<div class="aviso"><b>Para actualizar:</b> descomprime la versión nueva y vuelve a correr <code>bash instalar.sh</code>. Tu configuración se conserva.</div>
+<div class="boton-paso"><a class="btn main" href="https://github.com/ProjectsConsoles/Descargas/releases/download/clientes/RemotePlay-SteamDeck.zip" download>Descargar cliente Steam Deck</a></div>
+</div>
+<div class="pantalla chica"><img src="../../img/remote-play/deck-menu-v2.jpg" alt="Menú del cliente en la Steam Deck" loading="lazy"></div>
+</div>
+
+<div class="paso panel-so" id="so-android">
+<div>
+<ol class="lista-pasos">
+<li>Desde la tableta o el teléfono, <b>descarga</b> <code>RemotePlay-Android.apk</code>.</li>
+<li>Ábrelo. Android pedirá permiso para <b>instalar apps de origen desconocido</b> para tu navegador: actívalo y regresa.</li>
+<li>Toca <b>Instalar</b> y luego <b>Abrir</b>. Conecta tu control por Bluetooth o USB.</li>
+</ol>
+<div class="boton-paso"><a class="btn main" href="https://github.com/ProjectsConsoles/Descargas/releases/download/clientes/RemotePlay-Android.apk" download>Descargar cliente Android</a></div>
+</div>
+<div class="pantalla chica"><img src="../../img/remote-play/android-menu-v2.jpg" alt="Menú del cliente en Android" loading="lazy"></div>
+</div>
+</section>
+
+<section id="conectar">
+<div class="kicker">Paso 4 · En el cliente</div>
+<h2>Conecta todo</h2>
+<div class="paso">
+<div>
+<ol class="lista-pasos">
+<li>Entra a <b>Configurar servidor</b>, escribe la <b>IP de la PC</b> del paso 2 y manda tu IP: el servidor empieza a transmitirle a tu handheld.</li>
+<li>Entra a <b>Configurar cliente</b> y pon la <b>IP del ESP32-S3</b>. La encuentras en la lista de equipos de tu módem o router (suele llamarse <code>esp32s3</code> o <code>espressif</code>).</li>
+<li>Regresa al menú, elige <b>Streaming</b> y la <b>consola</b>: el ESP32 cambia de modo solo y ¡a jugar!</li>
+</ol>
+<div class="aviso"><b>Tip:</b> en tu router, reserva una IP fija para la PC y para el ESP32. Así no tienes que volver a escribirlas.</div>
+</div>
+<div class="pantalla chica"><img src="../../img/remote-play/deck-servidor-v2.jpg" alt="Pantalla Configurar servidor del cliente" loading="lazy"></div>
+</div>
+</section>
+
+<section id="problemas">
+<div class="kicker">Si algo falla</div>
+<h2>Problemas comunes</h2>
+<div class="preguntas">
+<details><summary>Mi red Wi-Fi no aparece en el cargador</summary><p>El ESP32 solo usa redes de 2.4 GHz, así que las de 5 GHz no se muestran. Toca <b>Buscar de nuevo</b>; si tu red es oculta, usa <b>Escribir el nombre a mano</b>.</p></details>
+<details><summary>El cargador no detecta el ESP32</summary><p>Usa un cable USB de datos (algunos solo cargan), conecta al puerto USB nativo y repite el modo de carga: mantén BOOT, presiona y suelta RESET, suelta BOOT.</p></details>
+<details><summary>El servidor dice que no puede arrancar</summary><p>En <b>Consolas</b> usa <b>Buscar de nuevo</b> o <b>Reiniciar capturadora</b>: la reinicia por software, sin desconectarla. El servidor también lo intenta solo si la imagen se congela.</p></details>
+<details><summary>Se ve la imagen pero el control no responde</summary><p>Revisa la <b>IP del ESP32-S3</b> en Configurar cliente y que el LED tenga el color de tu consola. Si cambiaste de Wi-Fi, vuelve a cargar el firmware con la red nueva.</p></details>
+<details><summary>Windows bloquea los archivos al abrirlos</summary><p>Son programas nuevos sin firma de pago. Toca <b>Más información → Ejecutar de todas formas</b>.</p></details>
+</div>
+</section>
+
+<footer>
+<div class="fila"><div><a href="../../">ProjectsConsoles</a><a href="../">Remote Play</a></div><div>© 2026 ProjectsConsoles</div></div>
+<p class="legal">PlayStation, Xbox, Steam Deck y ROG Ally son marcas de sus respectivos dueños. Este proyecto no está afiliado ni respaldado por Sony, Microsoft, Valve ni ASUS.</p>
+</footer>
+</div>
+<script>
+const botones = document.querySelectorAll(".pestanas button");
+function elegir(so) {
+  botones.forEach(b => b.setAttribute("aria-selected", b.dataset.so === so));
+  document.querySelectorAll(".panel-so").forEach(p => p.classList.toggle("activo", p.id === "so-" + so));
+}
+botones.forEach(b => b.addEventListener("click", () => elegir(b.dataset.so)));
+const ua = navigator.userAgent;
+if (/Android/i.test(ua)) elegir("android");
+else if (/SteamOS|Steam Deck|X11; Linux/i.test(ua)) elegir("deck");
+</script>
+</body>
+</html>
